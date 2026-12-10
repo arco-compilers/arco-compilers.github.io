@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title="Join Us"
+  description="Open positions and collaboration at ARCO Lab, University of Waterloo."
+>
+  <section class="page-section">
+    <div class="container">
+      <h1>Join Us</h1>
+      <p>
+        We welcome self-motivated students and external collaborators interested in compilers,
+        formal verification, compiler testing, program reduction, and LLM agents.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>Openings</h2>
+      <ul class="plain-list">
+        <li>
+          <strong>Ph.D. students:</strong> Funded openings for technically strong, self-motivated
+          candidates. A Master's degree is not required.
+        </li>
+        <li>
+          <strong>Master's (MMath) students:</strong> Funded openings are currently available for
+          domestic students only, due to Fall 2026 university funding changes.
+        </li>
+        <li>
+          <strong>UWaterloo undergraduates:</strong> Research opportunities via URA, USRA, URF,
+          and CS 499.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>What We Look For</h2>
+      <ul class="plain-list">
+        <li>Interest in compilers and systems (LLVM, MLIR, IR passes, C++, Rust, WebAssembly).</li>
+        <li>Curiosity about formal methods and reliability (Lean 4, Alive2/SMT, compiler fuzzing, program reduction).</li>
+        <li>Interest in pairing LLM agents with rigorous verification on real compiler codebases.</li>
+      </ul>
+      <p class="muted">
+        You do not need prior experience in every area — strong fundamentals and curiosity matter most.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>Contact &amp; Collaboration</h2>
+      <p>
+        Prospective students should email Prof. Chengnian Sun at
+        <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        with your CV, transcripts, and a brief note on which project interests you.
+      </p>
+      <p>
+        <strong>Lab:</strong> {siteConfig.labRoom}<br />
+        <strong>Supervisor's office:</strong> {siteConfig.supervisorOffice} (Prof. Chengnian Sun)<br />
+        <strong>Address:</strong> {siteConfig.address}
+      </p>
+      <p>
+        Working on LLVM, formal verification, or compiler testing outside UWaterloo?
+        Our projects are developed in the open at
+        <a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">github.com/arco-compilers</a>
+        — issues, pull requests, and research collaborations are welcome.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .plain-list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    color: var(--fg-secondary);
+  }
+
+  .plain-list strong {
+    color: var(--fg);
+  }
+</style>

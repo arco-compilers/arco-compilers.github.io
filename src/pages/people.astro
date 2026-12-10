@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAvatarUrl, getPeople } from '../lib/data';
+
+const people = getPeople();
+const faculty = people.filter((p) => p.group === 'faculty');
+const students = people.filter((p) => p.group === 'member');
+---
+
+<BaseLayout
+  title="People"
+  description="Members of ARCO Lab at the Cheriton School of Computer Science, University of Waterloo."
+>
+  <section class="page-section">
+    <div class="container">
+      <h1>People</h1>
+      <p>
+        Members of ARCO Lab at the Cheriton School of Computer Science, University of Waterloo.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>Faculty</h2>
+      <ul class="roster">
+        {faculty.map((p) => (
+          <li class="roster-item" id={p.id}>
+            <img src={getAvatarUrl(p)} alt={p.name} width="56" height="56" loading="lazy" />
+            <div class="roster-body">
+              <div class="roster-head">
+                <strong>
+                  <a href={p.website ?? `https://github.com/${p.github}`} target="_blank" rel="noopener noreferrer">
+                    {p.name}
+                  </a>
+                </strong>
+                <span class="muted">
+                  · {p.role}{p.since ? ` (${p.since})` : ''}
+                </span>
+              </div>
+              <div class="roster-links mono">
+                {p.website && <a href={p.website} target="_blank" rel="noopener noreferrer">Website</a>}
+                <a href={`https://github.com/${p.github}`} target="_blank" rel="noopener noreferrer">GitHub</a>
+                {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>Students</h2>
+      <ul class="roster">
+        {students.map((p) => (
+          <li class="roster-item" id={p.id}>
+            <img src={getAvatarUrl(p)} alt={p.name} width="56" height="56" loading="lazy" />
+            <div class="roster-body">
+              <div class="roster-head">
+                <strong>
+                  <a href={p.website ?? `https://github.com/${p.github}`} target="_blank" rel="noopener noreferrer">
+                    {p.name}
+                  </a>
+                </strong>
+                <span class="muted">
+                  · {p.role}{p.since ? ` (${p.since})` : ''}
+                </span>
+              </div>
+              <div class="roster-links mono">
+                {p.website && <a href={p.website} target="_blank" rel="noopener noreferrer">Website</a>}
+                <a href={`https://github.com/${p.github}`} target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p class="join-line">
+        Want to join the lab? See <a href="/join/">Join Us</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .roster {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .roster-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .roster-item img {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--bg-alt);
+    flex-shrink: 0;
+  }
+
+  .roster-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .roster-head {
+    font-size: 0.98rem;
+  }
+
+  .roster-head a {
+    color: var(--fg);
+  }
+
+  .roster-head a:hover {
+    color: var(--accent);
+  }
+
+  .roster-links {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+  }
+
+  .join-line {
+    margin-top: 2rem;
+    color: var(--muted);
+  }
+</style>

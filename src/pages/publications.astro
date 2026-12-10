@@ -1,0 +1,574 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { getPublications } from '../lib/data';
+import type { PublicationSubtrack, PublicationTrack } from '../lib/data';
+
+const publications = getPublications();
+const peerReviewed = publications.filter((p) => p.kind === 'peer-reviewed');
+const preprints = publications.filter((p) => p.kind === 'preprint');
+
+const taxonomy: {
+  id: PublicationTrack;
+  label: string;
+  children: { id: PublicationSubtrack; label: string }[];
+}[] = [
+  {
+    id: 'optimization',
+    label: 'Optimization & Verification',
+    children: [
+      { id: 'discovery', label: 'Discovery' },
+      { id: 'generalization', label: 'Generalization' },
+      { id: 'applicability', label: 'Applicability' },
+      { id: 'implementation', label: 'Implementation' },
+      { id: 'verification', label: 'Verification' },
+    ],
+  },
+  {
+    id: 'reduction',
+    label: 'Program Reduction',
+    children: [
+      { id: 'syntax-guided', label: 'Syntax-Guided' },
+      { id: 'delta-debugging', label: 'Delta Debugging' },
+      { id: 'transformation', label: 'Transformations & Pairwise' },
+      { id: 'llm-reduction', label: 'LLM & Agentic' },
+    ],
+  },
+  {
+    id: 'testing',
+    label: 'Compiler Testing',
+    children: [
+      { id: 'fuzzing-mutation', label: 'Fuzzing & Mutation' },
+      { id: 'llm-testing', label: 'LLM & DL Testing' },
+      { id: 'bugs-analysis', label: 'Bug Analysis & Debugging' },
+    ],
+  },
+];
+
+const years = publications.map((p) => p.year);
+const minYear = Math.min(...years);
+const maxYear = Math.max(...years);
+---
+
+<BaseLayout
+  title="Publications"
+  description="Publications and preprints from ARCO Lab covering compiler optimization, formal verification, program reduction, and compiler testing."
+>
+  <section class="page-section">
+    <div class="container">
+      <h1>Publications</h1>
+
+      <div class="filters" data-pub-filters>
+        <div class="filter-row">
+          <span class="filter-label">Topic</span>
+          <div class="filter-chips" role="group" aria-label="Filter by topic (multi-select)">
+            {taxonomy.map((cat) => {
+              const count = publications.filter((p) => p.track === cat.id).length;
+              return (
+                <button
+                  type="button"
+                  class="toggle-chip"
+                  data-track-btn={cat.id}
+                  aria-pressed="false"
+                >
+                  {cat.label} <span class="chip-n">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="subfilter-wrap" data-subfilter-wrap hidden>
+          {taxonomy.map((cat) => (
+            <div class="filter-row subfilter-row" data-subfilter-group={cat.id} hidden>
+              <span class="filter-label sub-label">{cat.label.split(' ')[0]}</span>
+              <div class="filter-chips" role="group" aria-label={`${cat.label} subtopics`}>
+                {cat.children.map((sub) => {
+                  const count = publications.filter((p) => p.subtrack === sub.id).length;
+                  return (
+                    <button
+                      type="button"
+                      class="toggle-chip toggle-chip-sub"
+                      data-subtrack-btn={sub.id}
+                      data-parent-track={cat.id}
+                      aria-pressed="false"
+                    >
+                      {sub.label} <span class="chip-n">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="filter-row year-row">
+          <span class="filter-label">Years</span>
+          <div class="year-controls">
+            <div class="range-slider" data-min={minYear} data-max={maxYear}>
+              <div class="range-track"></div>
+              <div class="range-fill" id="year-range-fill"></div>
+              <input
+                type="range"
+                id="year-from"
+                min={minYear}
+                max={maxYear}
+                step="1"
+                value={minYear}
+                aria-label="Start year"
+                class="range-input range-from"
+              />
+              <input
+                type="range"
+                id="year-to"
+                min={minYear}
+                max={maxYear}
+                step="1"
+                value={maxYear}
+                aria-label="End year"
+                class="range-input range-to"
+              />
+            </div>
+
+            <span class="year-readout mono" id="year-readout">{minYear} – {maxYear}</span>
+            <span class="filter-status mono" data-filter-status>
+              {publications.length} of {publications.length}
+            </span>
+            <button type="button" class="reset-link" data-filter-reset hidden>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" data-pub-group>
+    <div class="container">
+      <h2>Peer-Reviewed</h2>
+      <ul class="pub-list">
+        {peerReviewed.map((pub) => (
+          <PublicationItem pub={pub} showBibtex />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" data-pub-group>
+    <div class="container">
+      <h2>Preprints</h2>
+      <ul class="pub-list">
+        {preprints.map((pub) => (
+          <PublicationItem pub={pub} showBibtex />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" data-empty-state hidden>
+    <div class="container">
+      <p class="muted">No publications match the selected filters.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <p class="muted">
+        For Prof. Chengnian Sun's full bibliography across all research areas, see
+        <a href="https://cs.uwaterloo.ca/~cnsun/public/publication/" target="_blank" rel="noopener noreferrer">
+          cs.uwaterloo.ca/~cnsun ↗
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const trackBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-track-btn]'));
+  const subBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-subtrack-btn]'));
+  const subWrap = document.querySelector<HTMLElement>('[data-subfilter-wrap]');
+  const subGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-subfilter-group]'));
+  const yearFromEl = document.getElementById('year-from') as HTMLInputElement | null;
+  const yearToEl = document.getElementById('year-to') as HTMLInputElement | null;
+  const rangeFillEl = document.getElementById('year-range-fill');
+  const yearReadoutEl = document.getElementById('year-readout');
+  const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-pub-item]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-pub-group]'));
+  const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+
+  const defaultFrom = yearFromEl ? Number(yearFromEl.min) : 2015;
+  const defaultTo = yearToEl ? Number(yearToEl.max) : 2026;
+  const span = Math.max(1, defaultTo - defaultFrom);
+
+  const activeTracks = new Set<string>();
+  const activeSubsByTrack = new Map<string, Set<string>>();
+
+  function syncUI() {
+    const fromYear = yearFromEl ? Number(yearFromEl.value) : defaultFrom;
+    const toYear = yearToEl ? Number(yearToEl.value) : defaultTo;
+
+    if (rangeFillEl) {
+      const leftPct = ((fromYear - defaultFrom) / span) * 100;
+      const rightPct = ((toYear - defaultFrom) / span) * 100;
+      rangeFillEl.style.left = `${leftPct}%`;
+      rangeFillEl.style.width = `${Math.max(0, rightPct - leftPct)}%`;
+    }
+
+    if (yearFromEl && yearToEl) {
+      // Keep left handle draggable when both meet at the upper bound
+      yearFromEl.style.zIndex = fromYear >= defaultTo ? '4' : '3';
+      yearToEl.style.zIndex = fromYear >= defaultTo ? '3' : '4';
+    }
+
+    if (yearReadoutEl) {
+      yearReadoutEl.textContent = fromYear === toYear ? `${fromYear}` : `${fromYear} – ${toYear}`;
+    }
+
+    trackBtns.forEach((btn) => {
+      const id = btn.dataset.trackBtn ?? '';
+      const on = activeTracks.has(id);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+
+    if (subWrap) {
+      subWrap.hidden = activeTracks.size === 0;
+    }
+
+    subGroups.forEach((grp) => {
+      const id = grp.dataset.subfilterGroup ?? '';
+      grp.hidden = !activeTracks.has(id);
+    });
+
+    subBtns.forEach((btn) => {
+      const parent = btn.dataset.parentTrack ?? '';
+      const sub = btn.dataset.subtrackBtn ?? '';
+      const on = activeSubsByTrack.get(parent)?.has(sub) ?? false;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+
+    let visibleCount = 0;
+    items.forEach((el) => {
+      const track = el.dataset.track ?? '';
+      const subtrack = el.dataset.subtrack ?? '';
+      const year = Number(el.dataset.year ?? 0);
+
+      const yearMatch = year >= fromYear && year <= toYear;
+      let topicMatch = true;
+      if (activeTracks.size > 0) {
+        if (!activeTracks.has(track)) {
+          topicMatch = false;
+        } else {
+          const selectedSubs = activeSubsByTrack.get(track);
+          if (selectedSubs && selectedSubs.size > 0) {
+            topicMatch = selectedSubs.has(subtrack);
+          }
+        }
+      }
+
+      const show = yearMatch && topicMatch;
+      el.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    groups.forEach((group) => {
+      const visible = group.querySelectorAll('[data-pub-item]:not([hidden])').length;
+      group.hidden = visible === 0;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `${visibleCount} of ${items.length}`;
+    }
+
+    const isDirty =
+      activeTracks.size > 0 || fromYear !== defaultFrom || toYear !== defaultTo;
+    if (resetBtn) {
+      resetBtn.hidden = !isDirty;
+    }
+  }
+
+  trackBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.trackBtn;
+      if (!id) return;
+      if (activeTracks.has(id)) {
+        activeTracks.delete(id);
+        activeSubsByTrack.delete(id);
+      } else {
+        activeTracks.add(id);
+      }
+      syncUI();
+    });
+  });
+
+  subBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const parent = btn.dataset.parentTrack;
+      const sub = btn.dataset.subtrackBtn;
+      if (!parent || !sub) return;
+      let set = activeSubsByTrack.get(parent);
+      if (!set) {
+        set = new Set();
+        activeSubsByTrack.set(parent, set);
+      }
+      if (set.has(sub)) {
+        set.delete(sub);
+      } else {
+        set.add(sub);
+      }
+      syncUI();
+    });
+  });
+
+  yearFromEl?.addEventListener('input', () => {
+    if (yearToEl && Number(yearFromEl.value) > Number(yearToEl.value)) {
+      yearFromEl.value = yearToEl.value;
+    }
+    syncUI();
+  });
+
+  yearToEl?.addEventListener('input', () => {
+    if (yearFromEl && Number(yearToEl.value) < Number(yearFromEl.value)) {
+      yearToEl.value = yearFromEl.value;
+    }
+    syncUI();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeTracks.clear();
+    activeSubsByTrack.clear();
+    if (yearFromEl) yearFromEl.value = String(defaultFrom);
+    if (yearToEl) yearToEl.value = String(defaultTo);
+    syncUI();
+  });
+
+  syncUI();
+</script>
+
+<style>
+  .filters {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .filter-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .sub-label {
+    font-size: 0.78rem;
+    padding-left: 0.45rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .subfilter-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .subfilter-wrap[hidden],
+  .subfilter-row[hidden] {
+    display: none;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: 0.83rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .toggle-chip-sub {
+    padding: 0.18rem 0.52rem;
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+
+  .toggle-chip:hover {
+    border-color: var(--muted);
+    color: var(--fg);
+  }
+
+  .toggle-chip.active {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .chip-n {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .toggle-chip.active .chip-n {
+    color: var(--accent);
+  }
+
+  /* Dual-handle year range slider */
+  .year-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .range-slider {
+    position: relative;
+    width: 220px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  .range-track,
+  .range-fill {
+    position: absolute;
+    height: 4px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .range-track {
+    left: 0;
+    right: 0;
+    background: var(--border);
+  }
+
+  .range-fill {
+    background: var(--accent);
+    left: 0;
+    width: 100%;
+  }
+
+  .range-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    cursor: grab;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+
+  .range-input::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    background: var(--accent);
+  }
+
+  .range-input::-moz-range-thumb {
+    pointer-events: auto;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    cursor: grab;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+
+  .range-input::-moz-range-thumb:active {
+    cursor: grabbing;
+    background: var(--accent);
+  }
+
+  .range-input::-moz-range-track {
+    background: transparent;
+  }
+
+  .year-readout {
+    font-size: 0.8rem;
+    color: var(--fg);
+    min-width: 6.2rem;
+  }
+
+  .filter-status {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .reset-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .reset-link[hidden] {
+    display: none;
+  }
+
+  .pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (max-width: 560px) {
+    .filter-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+    .range-slider {
+      width: 190px;
+    }
+  }
+</style>

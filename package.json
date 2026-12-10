@@ -1,0 +1,21 @@
+{
+  "name": "arco-compilers.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ARCO Lab — Agentic Rigorous Compiler Optimizations @ University of Waterloo",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/js-yaml": "^4.0.9",
+    "typescript": "^5.8.0"
+  }
+}

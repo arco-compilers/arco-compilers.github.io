@@ -1,0 +1,44 @@
+---
+import { siteConfig } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      {siteConfig.name} — Cheriton School of Computer Science, University of Waterloo ({siteConfig.labRoom})
+    </div>
+    <div class="footer-links">
+      <a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">GitHub</a>
+      ·
+      <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      · &copy; {year}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 2.5rem;
+    padding: 0 0 2.25rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .footer-inner {
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+</style>

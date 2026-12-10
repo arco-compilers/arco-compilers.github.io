@@ -1,0 +1,46 @@
+# Mirrors the members of https://github.com/arco-compilers.
+# Override any GitHub avatar by placing an image in `public/avatars/`
+# and setting `avatar: /avatars/<file>`.
+
+- id: chengnian-sun
+  name: Chengnian Sun
+  role: Principal Investigator
+  title: Associate Professor · UWaterloo CS
+  group: faculty
+  github: chengniansun
+  website: https://cs.uwaterloo.ca/~cnsun/public/index.html
+  email: cnsun@uwaterloo.ca
+
+- id: xintong-zhou
+  name: Xintong Zhou
+  role: Ph.D. Student
+  since: "2024–"
+  title: UWaterloo CS
+  group: member
+  github: zxt5
+  website: https://zxt5.github.io
+
+- id: hongxu-xu
+  name: Hongxu Xu
+  role: Ph.D. Student
+  since: "2025–"
+  title: UWaterloo CS
+  group: member
+  github: xuhongxu96
+  website: https://xuhongxu.com
+
+- id: chunhao-liao
+  name: Chunhao Liao
+  role: Ph.D. Student
+  since: "2025–"
+  title: UWaterloo CS
+  group: member
+  github: Leo0506
+
+- id: yuanmin-xie
+  name: Yuanmin Xie
+  role: Incoming Ph.D. Student
+  since: "2027"
+  title: UWaterloo CS
+  group: member
+  github: ym-xie

@@ -1,0 +1,14 @@
+- date: "2026-12"
+  displayDate: "Dec 2026"
+  text: "Launched the ARCO Lab site with live tools: LLVM Observatory, MetaphIR, and lean-nano-llvm."
+  href: /tools/
+
+- date: "2026-06"
+  displayDate: "ISSTA '26"
+  text: "Paper on compiler bug deduplication with bisection accepted to ISSTA 2026."
+  href: /publications/#zhou2026bisection
+
+- date: "2026-03"
+  displayDate: "ASPLOS '26"
+  text: "Presented LPO at ASPLOS 2026 in Pittsburgh."
+  href: /publications/#xu2026lpo

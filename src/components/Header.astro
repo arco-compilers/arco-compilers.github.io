@@ -1,0 +1,167 @@
+---
+import { siteConfig } from '../config/site';
+import LogoMark from './LogoMark.astro';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="ARCO Lab home">
+      <LogoMark size={34} />
+      <span class="brand-text">
+        <span class="brand-name">{siteConfig.name}</span>
+        <span class="brand-sub">University of Waterloo</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      {siteConfig.nav.map((item) => {
+        const itemPath = item.href.replace(/\/$/, '') || '/';
+        const isActive = currentPath === itemPath;
+        return (
+          <a
+            href={item.href}
+            class:list={['nav-link', { active: isActive }]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <button
+        type="button"
+        class="theme-btn"
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Switch light / dark"
+      >
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  function effectiveTheme(): 'light' | 'dark' {
+    const explicit = root.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  themeBtn?.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('arco-theme', next);
+    } catch {
+      /* ignore */
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    padding: 1.75rem 0 1.25rem;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--fg);
+    text-decoration: none !important;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    font-size: 0.92rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .nav-link.active {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .theme-btn:hover {
+    color: var(--fg);
+    background: var(--bg-alt);
+  }
+
+  .icon-sun { display: none; }
+  .icon-moon { display: block; }
+
+  :global(:root[data-theme="dark"]) .icon-sun { display: block; }
+  :global(:root[data-theme="dark"]) .icon-moon { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .icon-sun { display: block; }
+    :global(:root:not([data-theme="light"])) .icon-moon { display: none; }
+  }
+</style>

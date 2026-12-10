@@ -1,0 +1,478 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { siteConfig } from '../config/site';
+import { getAvatarUrl, getNews, getPeople, getPipeline, getPublications, getTools } from '../lib/data';
+
+const pipeline = getPipeline();
+const tools = getTools();
+const publications = getPublications();
+const people = getPeople();
+const news = getNews();
+
+const pubById = new Map(publications.map((p) => [p.id, p]));
+const stageOrder = new Map(pipeline.stages.map((s, i) => [s.id, i]));
+const orderedTools = [...tools].sort(
+  (a, b) => (stageOrder.get(a.stage) ?? 99) - (stageOrder.get(b.stage) ?? 99),
+);
+const recentPapers = [
+  ...publications.filter((p) => p.featured && p.kind === 'peer-reviewed'),
+  ...publications.filter((p) => p.featured && p.kind === 'preprint'),
+];
+---
+
+<BaseLayout>
+  <section class="page-section intro">
+    <div class="container">
+      <p class="lead">
+        <strong>ARCO Lab</strong> (<em>Agentic Rigorous Compiler Optimizations</em>) at the
+        <a href="https://cs.uwaterloo.ca" target="_blank" rel="noopener noreferrer">Cheriton School of Computer Science, University of Waterloo</a>
+        pairs LLM agents with formal verification, compiler testing, and program reduction.
+        Led by <a href="https://cs.uwaterloo.ca/~cnsun/public/index.html" target="_blank" rel="noopener noreferrer">Prof. Chengnian Sun</a>,
+        we build open-source tools and research (<a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">GitHub</a>)
+        for faster, more reliable compilers.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section" id="news">
+    <div class="container">
+      <h2>News</h2>
+      <ol class="news-list">
+        {news.map((item) => (
+          <li>
+            <time class="mono">{item.displayDate}</time>
+            <span>
+              {item.href ? <a href={item.href}>{item.text}</a> : item.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="page-section" id="vision">
+    <div class="container">
+      <h2>Vision</h2>
+      <p class="vision-lead">
+        We are building the foundations for autonomous yet provably sound compilers, combining
+        LLM agents with formal proofs, corpus analysis, and compiler testing to turn years of
+        manual engineering into an automated, verified loop on real toolchains like LLVM.
+      </p>
+
+      <div class="vision-split" data-stage-tool-link>
+        <div class="stages-col">
+          <div class="col-head">
+            <h3>Stages</h3>
+          </div>
+          <ol class="story-list">
+            {pipeline.stages.map((stage) => {
+              const paper = stage.paperId ? pubById.get(stage.paperId) : undefined;
+              return (
+                <li
+                  class="story-step"
+                  id={stage.id}
+                  data-link-stage={stage.id}
+                >
+                  <div class="step-head">
+                    <strong>{stage.label}.</strong>{' '}
+                    <span>{stage.tagline}</span>
+                  </div>
+                  <p class="step-body">
+                    {stage.summary}
+                    {stage.id === 'test-reduce' && (
+                      <>
+                        {' '}Builds on our group's work in compiler testing
+                        (<a href="http://web.cs.ucdavis.edu/~su/emi-project/" target="_blank" rel="noopener noreferrer">EMI</a>,
+                        {' '}<a href="https://doi.org/10.5281/zenodo.7218057" target="_blank" rel="noopener noreferrer">Dfusor</a>,
+                        {' '}<a href="https://doi.org/10.5281/zenodo.7946826" target="_blank" rel="noopener noreferrer">Kitten</a>)
+                        and program reduction
+                        (<a href="https://github.com/uw-pluverse/perses" target="_blank" rel="noopener noreferrer">Perses</a>,
+                        {' '}<a href="https://zenodo.org/records/8197652" target="_blank" rel="noopener noreferrer">Vulcan</a>,
+                        {' '}<a href="https://zenodo.org/records/8267114" target="_blank" rel="noopener noreferrer">PPR</a>).
+                      </>
+                    )}
+                    {paper && (
+                      <span class="step-refs">
+                        {' '}
+                        <a href={`/publications/#${paper.id}`}>{paper.venueShort}</a>
+                      </span>
+                    )}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        <aside class="tools-col" id="tools">
+          <div class="col-head">
+            <h3>Tools</h3>
+            <a href="/tools/" class="more-link">All tools →</a>
+          </div>
+          <ul class="side-tools">
+            {orderedTools.map((tool) => (
+              <li class="side-tool" data-link-tool={tool.stage}>
+                <a
+                  href={tool.demoUrl ?? tool.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="side-tool-link"
+                >
+                  <div class="side-tool-title">
+                    <span>{tool.name}</span>
+                    {tool.earlyPreview && <span class="preview-hint">(early preview)</span>}
+                    <span class="tool-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                  <p>{tool.tagline}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="publications">
+    <div class="container">
+      <div class="section-heading-row">
+        <h2>Recent Publications</h2>
+        <a href="/publications/" class="more-link">All {publications.length} publications →</a>
+      </div>
+
+      <ul class="pub-list">
+        {recentPapers.map((pub) => (
+          <PublicationItem pub={pub} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" id="people">
+    <div class="container">
+      <div class="section-heading-row">
+        <h2>People</h2>
+        <a href="/people/" class="more-link">Profiles →</a>
+      </div>
+
+      <ul class="photo-grid">
+        {people.map((person) => (
+          <li>
+            <a
+              href={person.website ?? `https://github.com/${person.github}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="photo-tile"
+            >
+              <img
+                src={getAvatarUrl(person)}
+                alt={person.name}
+                width="132"
+                height="132"
+                loading="lazy"
+              />
+              <span class="photo-caption">
+                <span class="photo-name">{person.name}</span>
+                <span class="photo-role">{person.role}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro .lead {
+    font-size: 1.03rem;
+    line-height: 1.66;
+    color: var(--fg);
+  }
+
+  .vision-lead {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Side-by-side Stages + Tools with subtle bidirectional hover linking */
+  .vision-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .col-head h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .tools-col {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .story-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .story-step {
+    padding: 0.45rem 0.65rem 0.45rem 0.9rem;
+    margin-left: -0.25rem;
+    border-left: 2px solid var(--border);
+    border-radius: 0 5px 5px 0;
+    scroll-margin-top: 24px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+  }
+
+  .story-step:hover,
+  .story-step:focus-within {
+    border-left-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  .step-head {
+    font-size: 0.95rem;
+    color: var(--fg);
+  }
+
+  .step-body {
+    margin: 0.16rem 0 0;
+    font-size: 0.89rem;
+    line-height: 1.54;
+    color: var(--muted);
+  }
+
+  .step-refs {
+    font-family: var(--mono);
+    font-size: 0.77rem;
+  }
+
+  .side-tools {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .side-tool {
+    border-left: 2px solid transparent;
+    border-radius: 5px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+  }
+
+  .side-tool:hover,
+  .side-tool:focus-within {
+    border-left-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  /* Pure CSS bidirectional stage <-> tool hover/focus highlighting (no JS / HMR drift) */
+  .vision-split:has([data-link-stage="discover"]:hover, [data-link-stage="discover"]:focus-within, [data-link-tool="discover"]:hover, [data-link-tool="discover"]:focus-within) [data-link-stage="discover"],
+  .vision-split:has([data-link-stage="discover"]:hover, [data-link-stage="discover"]:focus-within, [data-link-tool="discover"]:hover, [data-link-tool="discover"]:focus-within) [data-link-tool="discover"],
+  .vision-split:has([data-link-stage="applicability"]:hover, [data-link-stage="applicability"]:focus-within, [data-link-tool="applicability"]:hover, [data-link-tool="applicability"]:focus-within) [data-link-stage="applicability"],
+  .vision-split:has([data-link-stage="applicability"]:hover, [data-link-stage="applicability"]:focus-within, [data-link-tool="applicability"]:hover, [data-link-tool="applicability"]:focus-within) [data-link-tool="applicability"],
+  .vision-split:has([data-link-stage="observe"]:hover, [data-link-stage="observe"]:focus-within, [data-link-tool="observe"]:hover, [data-link-tool="observe"]:focus-within) [data-link-stage="observe"],
+  .vision-split:has([data-link-stage="observe"]:hover, [data-link-stage="observe"]:focus-within, [data-link-tool="observe"]:hover, [data-link-tool="observe"]:focus-within) [data-link-tool="observe"],
+  .vision-split:has([data-link-stage="verify"]:hover, [data-link-stage="verify"]:focus-within, [data-link-tool="verify"]:hover, [data-link-tool="verify"]:focus-within) [data-link-stage="verify"],
+  .vision-split:has([data-link-stage="verify"]:hover, [data-link-stage="verify"]:focus-within, [data-link-tool="verify"]:hover, [data-link-tool="verify"]:focus-within) [data-link-tool="verify"],
+  .vision-split:has([data-link-stage="test-reduce"]:hover, [data-link-stage="test-reduce"]:focus-within, [data-link-tool="test-reduce"]:hover, [data-link-tool="test-reduce"]:focus-within) [data-link-stage="test-reduce"],
+  .vision-split:has([data-link-stage="test-reduce"]:hover, [data-link-stage="test-reduce"]:focus-within, [data-link-tool="test-reduce"]:hover, [data-link-tool="test-reduce"]:focus-within) [data-link-tool="test-reduce"] {
+    border-left-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  /* Gently dim non-matching tools when hovering a stage/tool that has a pair */
+  .vision-split:has([data-link-stage="discover"]:hover, [data-link-tool="discover"]:hover) .side-tool:not([data-link-tool="discover"]),
+  .vision-split:has([data-link-stage="applicability"]:hover, [data-link-tool="applicability"]:hover) .side-tool:not([data-link-tool="applicability"]),
+  .vision-split:has([data-link-stage="observe"]:hover, [data-link-tool="observe"]:hover) .side-tool:not([data-link-tool="observe"]),
+  .vision-split:has([data-link-stage="verify"]:hover, [data-link-tool="verify"]:hover) .side-tool:not([data-link-tool="verify"]),
+  .vision-split:has([data-link-stage="test-reduce"]:hover, [data-link-tool="test-reduce"]:hover) .side-tool:not([data-link-tool="test-reduce"]) {
+    opacity: 0.45;
+  }
+
+  /* Gently dim non-matching stages when hovering a tool */
+  .vision-split:has([data-link-tool="discover"]:hover) .story-step:not([data-link-stage="discover"]),
+  .vision-split:has([data-link-tool="applicability"]:hover) .story-step:not([data-link-stage="applicability"]),
+  .vision-split:has([data-link-tool="observe"]:hover) .story-step:not([data-link-stage="observe"]),
+  .vision-split:has([data-link-tool="verify"]:hover) .story-step:not([data-link-stage="verify"]),
+  .vision-split:has([data-link-tool="test-reduce"]:hover) .story-step:not([data-link-stage="test-reduce"]) {
+    opacity: 0.45;
+  }
+
+  .side-tool-link {
+    display: block;
+    padding: 0.52rem 0.7rem;
+    border-radius: 5px;
+    color: inherit;
+    text-decoration: none !important;
+  }
+
+  .side-tool-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    font-size: 0.93rem;
+    font-weight: 650;
+    color: var(--accent);
+    margin-bottom: 0.18rem;
+  }
+
+  .tool-arrow {
+    margin-left: auto;
+    font-size: 0.76rem;
+    opacity: 0.55;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+
+  .side-tool:hover .tool-arrow {
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+
+  .preview-hint {
+    font-weight: 400;
+    font-size: 0.77rem;
+    color: var(--muted);
+  }
+
+  .side-tool-link p {
+    font-size: 0.83rem;
+    line-height: 1.46;
+    color: var(--fg-secondary);
+  }
+
+  .news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .news-list li {
+    display: grid;
+    grid-template-columns: 5.8rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    font-size: 0.93rem;
+  }
+
+  .news-list time {
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .news-list a {
+    color: var(--fg-secondary);
+  }
+
+  .news-list a:hover {
+    color: var(--accent);
+  }
+
+  .pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .photo-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .photo-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none !important;
+    color: inherit;
+  }
+
+  .photo-tile img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+    background: var(--bg-alt);
+    display: block;
+    transition: opacity 0.14s ease;
+  }
+
+  .photo-tile:hover img {
+    opacity: 0.88;
+  }
+
+  .photo-caption {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.28;
+  }
+
+  .photo-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .photo-tile:hover .photo-name {
+    color: var(--accent);
+  }
+
+  .photo-role {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.08rem;
+  }
+
+  @media (max-width: 720px) {
+    .vision-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+    .tools-col {
+      position: static;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .photo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .photo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .news-list li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+  }
+</style>

@@ -1,0 +1,254 @@
+---
+import type { PublicationItem } from '../lib/data';
+
+interface Props {
+  pub: PublicationItem;
+  showBibtex?: boolean;
+  showSummary?: boolean;
+}
+
+const { pub, showBibtex = false, showSummary = false } = Astro.props;
+const primaryLink = pub.links.doi ?? pub.links.arxiv ?? pub.links.pdf ?? pub.links.demo ?? pub.links.code;
+const hasCoFirst = pub.authors.some((a) => a.coFirst);
+---
+
+<li
+  class="pub-entry"
+  id={pub.id}
+  data-pub-item
+  data-track={pub.track}
+  data-subtrack={pub.subtrack}
+  data-year={pub.year}
+>
+  <div class="pub-title">
+    {primaryLink ? (
+      <a href={primaryLink} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+    ) : (
+      pub.title
+    )}
+  </div>
+
+  <div class="pub-authors">
+    {pub.authors.map((a, i) => (
+      <>
+        <span class:list={[{ 'author-me': a.member }]}>
+          {a.name}{a.coFirst ? '*' : ''}
+        </span>
+        {i < pub.authors.length - 1 ? ', ' : ''}
+      </>
+    ))}
+    {hasCoFirst && <span class="co-note"> (* equal contribution)</span>}
+  </div>
+
+  <div class="pub-meta">
+    <span class="pub-venue">
+      {pub.venueFull}{pub.award ? ` — ${pub.award}` : ''}
+    </span>
+    <span class="pub-links">
+      {pub.links.doi && (
+        <a href={pub.links.doi} target="_blank" rel="noopener noreferrer">DOI</a>
+      )}
+      {pub.links.arxiv && (
+        <a href={pub.links.arxiv} target="_blank" rel="noopener noreferrer">arXiv</a>
+      )}
+      {pub.links.pdf && (
+        <a href={pub.links.pdf} target="_blank" rel="noopener noreferrer">PDF</a>
+      )}
+      {pub.links.demo && (
+        <a href={pub.links.demo} target="_blank" rel="noopener noreferrer">Tool</a>
+      )}
+      {pub.links.code && (
+        <a href={pub.links.code} target="_blank" rel="noopener noreferrer">Code</a>
+      )}
+      {showBibtex && (
+        <button
+          type="button"
+          class="bib-toggle"
+          data-bib-toggle={pub.id}
+          aria-expanded="false"
+          aria-controls={`bib-${pub.id}`}
+        >
+          BibTeX
+        </button>
+      )}
+    </span>
+  </div>
+
+  {showSummary && pub.summary && <p class="pub-summary">{pub.summary}</p>}
+
+  {showBibtex && (
+    <div class="bib-panel" id={`bib-${pub.id}`} hidden>
+      <div class="bib-top">
+        <span class="mono muted">BibTeX</span>
+        <button type="button" class="bib-copy" data-bib-copy={pub.id}>Copy</button>
+      </div>
+      <pre><code id={`bib-code-${pub.id}`}>{pub.bibtex.trim()}</code></pre>
+    </div>
+  )}
+</li>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-bib-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.bibToggle;
+      if (!id) return;
+      const panel = document.getElementById(`bib-${id}`);
+      if (!panel) return;
+      const open = panel.hasAttribute('hidden');
+      if (open) {
+        panel.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        panel.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-bib-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.bibCopy;
+      if (!id) return;
+      const code = document.getElementById(`bib-code-${id}`);
+      if (!code?.textContent) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = orig ?? 'Copy';
+        }, 1400);
+      } catch {
+        /* ignore */
+      }
+    });
+  });
+</script>
+
+<style>
+  .pub-entry {
+    scroll-margin-top: 2.5rem;
+    padding: 0.55rem 0.75rem;
+    margin: 0 -0.75rem 0.35rem;
+    border-left: 3px solid transparent;
+    border-radius: 0 5px 5px 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pub-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .pub-entry:target {
+    border-left-color: var(--accent);
+    background: var(--accent-bg);
+    animation: target-flash 1.6s ease-out;
+  }
+
+  @keyframes target-flash {
+    0% {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    100% {
+      background: var(--accent-bg);
+    }
+  }
+
+  .pub-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+
+  .pub-title a {
+    color: var(--fg);
+  }
+
+  .pub-title a:hover {
+    color: var(--accent);
+  }
+
+  .pub-authors {
+    margin-top: 0.16rem;
+    font-size: 0.89rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  .author-me {
+    color: var(--fg-secondary);
+  }
+
+  .co-note {
+    font-size: 0.82rem;
+  }
+
+  .pub-meta {
+    margin-top: 0.22rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem 0.9rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+
+  .pub-venue {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .pub-links {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+
+  .bib-toggle,
+  .bib-copy {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .bib-toggle:hover,
+  .bib-copy:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .pub-summary {
+    margin-top: 0.35rem;
+    font-size: 0.89rem;
+    color: var(--fg-secondary);
+    line-height: 1.55;
+  }
+
+  .bib-panel {
+    margin-top: 0.55rem;
+  }
+
+  .bib-panel[hidden] {
+    display: none;
+  }
+
+  .bib-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .bib-panel pre {
+    margin-top: 0.3rem;
+    font-size: 0.76rem;
+  }
+</style>

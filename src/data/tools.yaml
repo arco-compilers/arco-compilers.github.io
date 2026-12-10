@@ -1,0 +1,68 @@
+- id: llvm-observatory
+  name: LLVM Observatory
+  category: interactive
+  stage: observe
+  tagline: Inspect InstCombine values, RAUW stacks, matchers, and MC/DC coverage in WebAssembly.
+  description: >
+    Runs patched LLVM InstCombine and AggressiveInstCombine in the browser.
+    Shows created values, RAUW replacements with symbolized DWARF stacks,
+    PatternMatch trees, and per-visit MC/DC branch overlays.
+  demoUrl: https://arco-compilers.github.io/llvm-observatory/
+  repoUrl: https://github.com/arco-compilers/llvm-observatory
+  featured: true
+
+- id: metaphir
+  name: MetaphIR
+  category: interactive
+  stage: applicability
+  tagline: Pattern-matching DSL and browser corpus search for LLVM IR.
+  description: >
+    Write InstCombine preconditions in a concise IR pattern DSL.
+    Search indexed corpora or test against your own LLVM IR in the browser
+    to measure applicability and inspect variable bindings.
+  demoUrl: https://arco-compilers.github.io/metaphir/
+  repoUrl: https://github.com/arco-compilers/metaphir
+  paperUrl: https://arxiv.org/abs/2611.23555
+  featured: true
+
+- id: lean-nano-llvm
+  name: lean-nano-llvm
+  category: interactive
+  stage: verify
+  earlyPreview: true
+  previewNote: >
+    Early preview: developed with AI assistance and not yet fully human-audited.
+    See the repository README before relying on specifications or proofs.
+  tagline: Zero-dependency Lean 4 semantics of LLVM IR with a browser playground.
+  description: >
+    Write LLVM IR directly in Lean 4, execute it with a sound interpreter
+    matching upstream llubi, and prove or disprove rewrites in Lean's kernel
+    using standard axioms only.
+  demoUrl: https://arco-compilers.github.io/lean-nano-llvm/
+  repoUrl: https://github.com/arco-compilers/lean-nano-llvm
+  featured: true
+
+- id: lpo-artifact
+  name: LPO
+  category: artifact
+  stage: discover
+  tagline: LLM-guided discovery of missed peephole optimizations, verified by Alive2.
+  description: >
+    ASPLOS 2026 artifact. Splits IR into functions, queries cloud or Ollama
+    models for faster rewrites, and verifies refinement with Alive2.
+  repoUrl: https://github.com/arco-compilers/lpo-artifact
+  paperUrl: https://dl.acm.org/doi/10.1145/3779212.3790184
+  featured: false
+
+- id: perses
+  name: Perses
+  category: artifact
+  stage: test-reduce
+  tagline: Language-agnostic, syntax-guided program reduction for compiler bugs.
+  description: >
+    Foundational program reducer from our group at UWaterloo.
+    Minimizes large failing inputs into syntactically valid reproducers,
+    alongside Vulcan, PPR, and our agentic reduction work.
+  repoUrl: https://github.com/uw-pluverse/perses
+  paperUrl: https://doi.org/10.1145/3180155.3180236
+  featured: false

@@ -1,0 +1,832 @@
+# ARCO Lab Publications
+# Tracks:
+#   - optimization : Compiler Optimization & Formal Verification
+#   - reduction    : Program Reduction
+#   - testing      : Compiler Testing
+
+# ── Preprints (2026) ────────────────────────────────────────────────────────
+
+- id: xu2026metaphir
+  title: "MetaphIR: Corpus-Scale Applicability Analysis for LLVM Peephole Optimizations"
+  authors:
+    - name: Hongxu Xu
+      member: true
+    - name: Xintong Zhou
+      member: true
+    - name: Chunhao Liao
+      member: true
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: preprint
+  track: optimization
+  subtrack: applicability
+  venueShort: "arXiv:2611.23555"
+  venueFull: "arXiv:2611.23555 (2026)"
+  stage: applicability
+  featured: true
+  links:
+    arxiv: https://arxiv.org/abs/2611.23555
+    pdf: https://arxiv.org/pdf/2611.23555
+    code: https://github.com/arco-compilers/metaphir
+    demo: https://arco-compilers.github.io/metaphir/
+  bibtex: |
+    @article{xu2026metaphir,
+      title={MetaphIR: Corpus-Scale Applicability Analysis for LLVM Peephole Optimizations},
+      author={Xu, Hongxu and Zhou, Xintong and Liao, Chunhao and Sun, Chengnian},
+      journal={arXiv preprint arXiv:2611.23555},
+      year={2026}
+    }
+
+- id: liao2026trivet
+  title: "LLVM Translation Validation Automated with Large Language Models and Lean"
+  authors:
+    - name: Chunhao Liao
+      member: true
+    - name: Hongxu Xu
+      member: true
+    - name: Xintong Zhou
+      member: true
+    - name: Yizhou Zhang
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: preprint
+  track: optimization
+  subtrack: verification
+  venueShort: "arXiv:2609.19583"
+  venueFull: "arXiv:2609.19583 (2026)"
+  stage: verify
+  featured: true
+  links:
+    arxiv: https://arxiv.org/abs/2609.19583
+    pdf: https://arxiv.org/pdf/2609.19583
+  bibtex: |
+    @article{liao2026trivet,
+      title={LLVM Translation Validation Automated with Large Language Models and Lean},
+      author={Liao, Chunhao and Xu, Hongxu and Zhou, Xintong and Zhang, Yizhou and Sun, Chengnian},
+      journal={arXiv preprint arXiv:2609.19583},
+      year={2026}
+    }
+
+- id: zhou2026agenticreduction
+  title: "Semantic-aware and Self-improving Program Reduction via Agentic Large Language Models"
+  authors:
+    - name: Xintong Zhou
+      member: true
+    - name: Hongxu Xu
+      member: true
+    - name: Chunhao Liao
+      member: true
+    - name: Puzhuo Liu
+    - name: Yongqiang Tian
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: preprint
+  track: reduction
+  subtrack: llm-reduction
+  venueShort: "arXiv:2607.03766"
+  venueFull: "arXiv:2607.03766 (2026)"
+  stage: test-reduce
+  featured: true
+  links:
+    arxiv: https://arxiv.org/abs/2607.03766
+    pdf: https://arxiv.org/pdf/2607.03766
+    code: https://github.com/uw-pluverse/perses
+  bibtex: |
+    @article{zhou2026agenticreduction,
+      title={Semantic-aware and Self-improving Program Reduction via Agentic Large Language Models},
+      author={Zhou, Xintong and Xu, Hongxu and Liao, Chunhao and Liu, Puzhuo and Tian, Yongqiang and Sun, Chengnian},
+      journal={arXiv preprint arXiv:2607.03766},
+      year={2026}
+    }
+
+- id: xu2026peepholebench
+  title: "Can Coding Agents Implement Missed Compiler Optimizations? Evaluating LLM Agents on LLVM Peephole Optimizations"
+  authors:
+    - name: Hongxu Xu
+      member: true
+    - name: Chunhao Liao
+      member: true
+    - name: Xintong Zhou
+      member: true
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: preprint
+  track: optimization
+  subtrack: implementation
+  venueShort: "arXiv:2607.02684"
+  venueFull: "arXiv:2607.02684 (2026)"
+  stage: implement
+  featured: true
+  links:
+    arxiv: https://arxiv.org/abs/2607.02684
+    pdf: https://arxiv.org/pdf/2607.02684
+  bibtex: |
+    @article{xu2026peepholebench,
+      title={Can Coding Agents Implement Missed Compiler Optimizations? Evaluating LLM Agents on LLVM Peephole Optimizations},
+      author={Xu, Hongxu and Liao, Chunhao and Zhou, Xintong and Sun, Chengnian},
+      journal={arXiv preprint arXiv:2607.02684},
+      year={2026}
+    }
+
+- id: liao2026generalize
+  title: "Leveraging Large Language Models for Generalizing Peephole Optimizations"
+  authors:
+    - name: Chunhao Liao
+      member: true
+    - name: Hongxu Xu
+      member: true
+    - name: Xintong Zhou
+      member: true
+    - name: Zhenyang Xu
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: preprint
+  track: optimization
+  subtrack: generalization
+  venueShort: "arXiv:2603.18477"
+  venueFull: "arXiv:2603.18477 (2026)"
+  stage: generalize
+  featured: true
+  links:
+    arxiv: https://arxiv.org/abs/2603.18477
+    pdf: https://arxiv.org/pdf/2603.18477
+  bibtex: |
+    @article{liao2026generalize,
+      title={Leveraging Large Language Models for Generalizing Peephole Optimizations},
+      author={Liao, Chunhao and Xu, Hongxu and Zhou, Xintong and Xu, Zhenyang and Sun, Chengnian},
+      journal={arXiv preprint arXiv:2603.18477},
+      year={2026}
+    }
+
+# ── Peer-Reviewed Publications ──────────────────────────────────────────────
+
+- id: xu2026lpo
+  title: "LPO: Discovering Missed Peephole Optimizations with Large Language Models"
+  authors:
+    - name: Zhenyang Xu
+      coFirst: true
+    - name: Hongxu Xu
+      coFirst: true
+      member: true
+    - name: Yongqiang Tian
+    - name: Xintong Zhou
+      member: true
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: peer-reviewed
+  track: optimization
+  subtrack: discovery
+  venueShort: "ASPLOS '26"
+  venueFull: "ASPLOS 2026, Vol. 2, pp. 1136–1150"
+  stage: discover
+  featured: true
+  links:
+    doi: https://dl.acm.org/doi/10.1145/3779212.3790184
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/asplos26/asplos26.pdf
+    code: https://github.com/arco-compilers/lpo-artifact
+  bibtex: |
+    @inproceedings{xu2026lpo,
+      title={LPO: Discovering Missed Peephole Optimizations with Large Language Models},
+      author={Xu, Zhenyang and Xu, Hongxu and Tian, Yongqiang and Zhou, Xintong and Sun, Chengnian},
+      booktitle={Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},
+      pages={1136--1150},
+      year={2026},
+      doi={10.1145/3779212.3790184}
+    }
+
+- id: zhou2026bisection
+  title: "On the Feasibility of Deduplicating Compiler Bugs with Bisection"
+  authors:
+    - name: Xintong Zhou
+      member: true
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Chengnian Sun
+      member: true
+  year: 2026
+  kind: peer-reviewed
+  track: testing
+  subtrack: bugs-analysis
+  venueShort: "ISSTA '26"
+  venueFull: "ISSTA 2026"
+  stage: test-reduce
+  featured: true
+  links:
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/issta26-b/issta26-b.pdf
+  bibtex: |
+    @inproceedings{zhou2026bisection,
+      title={On the Feasibility of Deduplicating Compiler Bugs with Bisection},
+      author={Zhou, Xintong and Xu, Zhenyang and Tian, Yongqiang and Sun, Chengnian},
+      booktitle={Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+      year={2026}
+    }
+
+- id: xu2025oopsla
+  title: "Boosting Program Reduction with the Missing Piece of Syntax-Guided Transformations"
+  authors:
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Mengxiao Zhang
+    - name: Chengnian Sun
+      member: true
+  year: 2025
+  kind: peer-reviewed
+  track: reduction
+  subtrack: syntax-guided
+  venueShort: "OOPSLA '25"
+  venueFull: "OOPSLA 2025"
+  links:
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/oopsla25/oopsla25.pdf
+  bibtex: |
+    @article{xu2025boosting,
+      title={Boosting Program Reduction with the Missing Piece of Syntax-Guided Transformations},
+      author={Xu, Zhenyang and Tian, Yongqiang and Zhang, Mengxiao and Sun, Chengnian},
+      journal={Proceedings of the ACM on Programming Languages (OOPSLA)},
+      year={2025}
+    }
+
+- id: xu2025latra
+  title: "Latra: A Template-Based Language-Agnostic Transformation Framework for Effective Program Reduction"
+  authors:
+    - name: Zhenyang Xu
+      coFirst: true
+    - name: Yiran Wang
+      coFirst: true
+    - name: Yongqiang Tian
+    - name: Mengxiao Zhang
+    - name: Chengnian Sun
+      member: true
+  year: 2025
+  kind: peer-reviewed
+  track: reduction
+  subtrack: transformation
+  venueShort: "ASE '25"
+  venueFull: "ASE 2025"
+  links:
+    doi: https://doi.org/10.1109/ASE63991.2025.00188
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/ase25/ase25.pdf
+  bibtex: |
+    @inproceedings{xu2025latra,
+      title={Latra: A Template-Based Language-Agnostic Transformation Framework for Effective Program Reduction},
+      author={Xu, Zhenyang and Wang, Yiran and Tian, Yongqiang and Zhang, Mengxiao and Sun, Chengnian},
+      booktitle={Proceedings of the 40th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+      year={2025},
+      doi={10.1109/ASE63991.2025.00188}
+    }
+
+- id: xie2025kitten
+  title: "Kitten: A Simple Yet Effective Baseline for Evaluating LLM-Based Compiler Testing Techniques"
+  authors:
+    - name: Yuanmin Xie
+      member: true
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Min Zhou
+    - name: Xintong Zhou
+      member: true
+    - name: Chengnian Sun
+      member: true
+  year: 2025
+  kind: peer-reviewed
+  track: testing
+  subtrack: llm-testing
+  venueShort: "ISSTA '25 Tool"
+  venueFull: "ISSTA 2025 (Tool Demo)"
+  links:
+    doi: https://doi.org/10.1145/3713081.3731731
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/issta25-tool/issta25-tool.pdf
+    code: https://github.com/uw-pluverse/perses/tree/master/kitten
+  bibtex: |
+    @inproceedings{xie2025kitten,
+      title={Kitten: A Simple Yet Effective Baseline for Evaluating LLM-Based Compiler Testing Techniques},
+      author={Xie, Yuanmin and Xu, Zhenyang and Tian, Yongqiang and Zhou, Min and Zhou, Xintong and Sun, Chengnian},
+      booktitle={Companion Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+      year={2025},
+      doi={10.1145/3713081.3731731}
+    }
+
+- id: zhou2025wdd
+  title: "WDD: Weighted Delta Debugging"
+  authors:
+    - name: Xintong Zhou
+      member: true
+    - name: Zhenyang Xu
+    - name: Mengxiao Zhang
+    - name: Yongqiang Tian
+    - name: Chengnian Sun
+      member: true
+  year: 2025
+  kind: peer-reviewed
+  track: reduction
+  subtrack: delta-debugging
+  venueShort: "ICSE '25"
+  venueFull: "ICSE 2025"
+  links:
+    doi: https://doi.org/10.1109/ICSE55347.2025.00071
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/icse25_wdd/icse25_wdd.pdf
+    code: https://zenodo.org/records/14270380
+  bibtex: |
+    @inproceedings{zhou2025wdd,
+      title={WDD: Weighted Delta Debugging},
+      author={Zhou, Xintong and Xu, Zhenyang and Zhang, Mengxiao and Tian, Yongqiang and Sun, Chengnian},
+      booktitle={Proceedings of the 47th IEEE/ACM International Conference on Software Engineering (ICSE)},
+      year={2025},
+      doi={10.1109/ICSE55347.2025.00071}
+    }
+
+- id: zhang2025probdd
+  title: "Toward a Better Understanding of Probabilistic Delta Debugging"
+  authors:
+    - name: Mengxiao Zhang
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Xinru Cheng
+    - name: Chengnian Sun
+      member: true
+  year: 2025
+  kind: peer-reviewed
+  track: reduction
+  subtrack: delta-debugging
+  venueShort: "ICSE '25"
+  venueFull: "ICSE 2025"
+  links:
+    doi: https://doi.org/10.1109/ICSE55347.2025.00117
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/icse25_cdd/icse25_cdd.pdf
+  bibtex: |
+    @inproceedings{zhang2025probdd,
+      title={Toward a Better Understanding of Probabilistic Delta Debugging},
+      author={Zhang, Mengxiao and Xu, Zhenyang and Tian, Yongqiang and Cheng, Xinru and Sun, Chengnian},
+      booktitle={Proceedings of the 47th IEEE/ACM International Conference on Software Engineering (ICSE)},
+      year={2025},
+      doi={10.1109/ICSE55347.2025.00117}
+    }
+
+- id: wang2025simplification
+  title: "Towards Diverse Program Transformations for Program Simplification"
+  authors:
+    - name: Haibo Wang
+    - name: Zezhong Xing
+    - name: Chengnian Sun
+      member: true
+    - name: Zheng Wang
+    - name: Shin Hwei Tan
+  year: 2025
+  kind: peer-reviewed
+  track: reduction
+  subtrack: transformation
+  venueShort: "FSE '25"
+  venueFull: "ESEC/FSE 2025"
+  links:
+    doi: https://doi.org/10.1145/3715730
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/fse25-simplification/fse25-simplification.pdf
+  bibtex: |
+    @article{wang2025simplification,
+      title={Towards Diverse Program Transformations for Program Simplification},
+      author={Wang, Haibo and Xing, Zezhong and Sun, Chengnian and Wang, Zheng and Tan, Shin Hwei},
+      journal={Proceedings of the ACM on Software Engineering (FSE)},
+      year={2025},
+      doi={10.1145/3715730}
+    }
+
+- id: xu2024trec
+  title: "T-Rec: Fine-Grained Language-Agnostic Program Reduction Guided by Lexical Syntax"
+  authors:
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Mengxiao Zhang
+    - name: Jiarui Zhang
+    - name: Puzhuo Liu
+    - name: Yu Jiang
+    - name: Chengnian Sun
+      member: true
+  year: 2024
+  kind: peer-reviewed
+  track: reduction
+  subtrack: syntax-guided
+  venueShort: "TOSEM '24"
+  venueFull: "ACM TOSEM 2024"
+  links:
+    doi: https://doi.org/10.1145/3690631
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/tosem24-trec/tosem24-trec.pdf
+    code: https://github.com/uw-pluverse/perses
+  bibtex: |
+    @article{xu2024trec,
+      title={T-Rec: Fine-Grained Language-Agnostic Program Reduction Guided by Lexical Syntax},
+      author={Xu, Zhenyang and Tian, Yongqiang and Zhang, Mengxiao and Zhang, Jiarui and Liu, Puzhuo and Jiang, Yu and Sun, Chengnian},
+      journal={ACM Transactions on Software Engineering and Methodology (TOSEM)},
+      year={2024},
+      doi={10.1145/3690631}
+    }
+
+- id: zhang2024lpr
+  title: "LPR: Large Language Models-Aided Program Reduction"
+  authors:
+    - name: Mengxiao Zhang
+    - name: Yongqiang Tian
+    - name: Zhenyang Xu
+    - name: Yiwen Dong
+    - name: Shin Hwei Tan
+    - name: Chengnian Sun
+      member: true
+  year: 2024
+  kind: peer-reviewed
+  track: reduction
+  subtrack: llm-reduction
+  venueShort: "ISSTA '24"
+  venueFull: "ISSTA 2024"
+  links:
+    doi: https://doi.org/10.1145/3650212.3652126
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/issta24/issta24.pdf
+  bibtex: |
+    @inproceedings{zhang2024lpr,
+      title={LPR: Large Language Models-Aided Program Reduction},
+      author={Zhang, Mengxiao and Tian, Yongqiang and Xu, Zhenyang and Dong, Yiwen and Tan, Shin Hwei and Sun, Chengnian},
+      booktitle={Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+      year={2024},
+      doi={10.1145/3650212.3652126}
+    }
+
+- id: tian2023caching
+  title: "On the Caching Schemes to Speed Up Program Reduction"
+  authors:
+    - name: Yongqiang Tian
+    - name: Xueyan Zhang
+    - name: Yiwen Dong
+    - name: Zhenyang Xu
+    - name: Mengxiao Zhang
+    - name: Yu Jiang
+    - name: Shing-Chi Cheung
+    - name: Chengnian Sun
+      member: true
+  year: 2023
+  kind: peer-reviewed
+  track: reduction
+  subtrack: delta-debugging
+  venueShort: "TOSEM '23"
+  venueFull: "ACM TOSEM 2023"
+  links:
+    doi: https://doi.org/10.1145/3617172
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/tosem23b/tosem23b.pdf
+    code: https://github.com/uw-pluverse/perses/blob/9bbb8ec95f27e76292a4ba6bce5fdeb21828dcaf/doc/RCC.md
+  bibtex: |
+    @article{tian2023caching,
+      title={On the Caching Schemes to Speed Up Program Reduction},
+      author={Tian, Yongqiang and Zhang, Xueyan and Dong, Yiwen and Xu, Zhenyang and Zhang, Mengxiao and Jiang, Yu and Cheung, Shing-Chi and Sun, Chengnian},
+      journal={ACM Transactions on Software Engineering and Methodology (TOSEM)},
+      year={2023},
+      doi={10.1145/3617172}
+    }
+
+- id: zhang2023ppr
+  title: "PPR: Pairwise Program Reduction"
+  authors:
+    - name: Mengxiao Zhang
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Yu Jiang
+    - name: Chengnian Sun
+      member: true
+  year: 2023
+  kind: peer-reviewed
+  track: reduction
+  subtrack: transformation
+  venueShort: "FSE '23"
+  venueFull: "ESEC/FSE 2023"
+  links:
+    doi: https://doi.org/10.1145/3611643.3616275
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/fse23/fse23.pdf
+    code: https://zenodo.org/record/8267114
+  bibtex: |
+    @inproceedings{zhang2023ppr,
+      title={PPR: Pairwise Program Reduction},
+      author={Zhang, Mengxiao and Xu, Zhenyang and Tian, Yongqiang and Jiang, Yu and Sun, Chengnian},
+      booktitle={Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+      year={2023},
+      doi={10.1145/3611643.3616275}
+    }
+
+- id: xu2023vulcan
+  title: "Pushing the Limit of 1-Minimality of Language-Agnostic Program Reduction"
+  authors:
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Mengxiao Zhang
+    - name: Gaosen Zhao
+    - name: Yu Jiang
+    - name: Chengnian Sun
+      member: true
+  year: 2023
+  kind: peer-reviewed
+  track: reduction
+  subtrack: syntax-guided
+  venueShort: "OOPSLA '23"
+  venueFull: "OOPSLA 2023"
+  links:
+    doi: https://doi.org/10.1145/3586049
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/oopsla23/oopsla23.pdf
+    code: https://zenodo.org/records/8197652
+  bibtex: |
+    @article{xu2023vulcan,
+      title={Pushing the Limit of 1-Minimality of Language-Agnostic Program Reduction},
+      author={Xu, Zhenyang and Tian, Yongqiang and Zhang, Mengxiao and Zhao, Gaosen and Jiang, Yu and Sun, Chengnian},
+      journal={Proceedings of the ACM on Programming Languages (OOPSLA)},
+      year={2023},
+      doi={10.1145/3586049}
+    }
+
+- id: tian2023ijcai
+  title: "Revisiting the Evaluation of Deep Learning-Based Compiler Testing"
+  authors:
+    - name: Yongqiang Tian
+    - name: Zhenyang Xu
+    - name: Yiwen Dong
+    - name: Chengnian Sun
+      member: true
+    - name: Shing-Chi Cheung
+  year: 2023
+  kind: peer-reviewed
+  track: testing
+  subtrack: llm-testing
+  venueShort: "IJCAI '23"
+  venueFull: "IJCAI 2023"
+  links:
+    doi: https://doi.org/10.24963/ijcai.2023/542
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/ijcai23/ijcai23.pdf
+    code: https://zenodo.org/record/7946826
+  bibtex: |
+    @inproceedings{tian2023ijcai,
+      title={Revisiting the Evaluation of Deep Learning-Based Compiler Testing},
+      author={Tian, Yongqiang and Xu, Zhenyang and Dong, Yiwen and Sun, Chengnian and Cheung, Shing-Chi},
+      booktitle={Proceedings of the 32nd International Joint Conference on Artificial Intelligence (IJCAI)},
+      year={2023},
+      doi={10.24963/ijcai.2023/542}
+    }
+
+- id: tian2023adhoc
+  title: "Ad Hoc Syntax-Guided Program Reduction"
+  authors:
+    - name: Jia Le Tian
+    - name: Mengxiao Zhang
+    - name: Zhenyang Xu
+    - name: Yongqiang Tian
+    - name: Yiwen Dong
+    - name: Chengnian Sun
+      member: true
+  year: 2023
+  kind: peer-reviewed
+  track: reduction
+  subtrack: syntax-guided
+  venueShort: "FSE '23 Tool"
+  venueFull: "ESEC/FSE 2023 (Tool Demo)"
+  links:
+    doi: https://doi.org/10.1145/3611643.3613101
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/fse23-tool/fse23-tool.pdf
+    code: https://github.com/uw-pluverse/perses
+  bibtex: |
+    @inproceedings{tian2023adhoc,
+      title={Ad Hoc Syntax-Guided Program Reduction},
+      author={Tian, Jia Le and Zhang, Mengxiao and Xu, Zhenyang and Tian, Yongqiang and Dong, Yiwen and Sun, Chengnian},
+      booktitle={Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+      year={2023},
+      doi={10.1145/3611643.3613101}
+    }
+
+- id: wang2023dfusor
+  title: "Compilation Consistency Modulo Debug Information"
+  authors:
+    - name: Theodore Luo Wang
+    - name: Yongqiang Tian
+    - name: Yiwen Dong
+    - name: Zhenyang Xu
+    - name: Chengnian Sun
+      member: true
+  year: 2023
+  kind: peer-reviewed
+  track: testing
+  subtrack: bugs-analysis
+  venueShort: "ASPLOS '23"
+  venueFull: "ASPLOS 2023"
+  links:
+    doi: https://doi.org/10.5281/zenodo.7217505
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/asplos23/asplos23.pdf
+    code: https://doi.org/10.5281/zenodo.7217505
+  bibtex: |
+    @inproceedings{wang2023dfusor,
+      title={Compilation Consistency Modulo Debug Information},
+      author={Wang, Theodore Luo and Tian, Yongqiang and Dong, Yiwen and Xu, Zhenyang and Sun, Chengnian},
+      booktitle={Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+      year={2023}
+    }
+
+- id: sun2018perses
+  title: "Perses: Syntax-Guided Program Reduction"
+  authors:
+    - name: Chengnian Sun
+      member: true
+    - name: Yuanbo Li
+    - name: Qirun Zhang
+    - name: Tianxiao Gu
+    - name: Zhendong Su
+  year: 2018
+  kind: peer-reviewed
+  track: reduction
+  subtrack: syntax-guided
+  venueShort: "ICSE '18"
+  venueFull: "ICSE 2018"
+  links:
+    doi: https://doi.org/10.1145/3180155.3180236
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/icse18/icse18.pdf
+    code: https://github.com/uw-pluverse/perses
+  bibtex: |
+    @inproceedings{sun2018perses,
+      title={Perses: Syntax-Guided Program Reduction},
+      author={Sun, Chengnian and Li, Yuanbo and Zhang, Qirun and Gu, Tianxiao and Su, Zhendong},
+      booktitle={Proceedings of the 40th International Conference on Software Engineering (ICSE)},
+      year={2018},
+      doi={10.1145/3180155.3180236}
+    }
+
+- id: zhang2017spe
+  title: "Skeletal Program Enumeration for Rigorous Compiler Testing"
+  authors:
+    - name: Qirun Zhang
+    - name: Chengnian Sun
+      member: true
+    - name: Zhendong Su
+  year: 2017
+  kind: peer-reviewed
+  track: testing
+  subtrack: fuzzing-mutation
+  venueShort: "PLDI '17"
+  venueFull: "PLDI 2017"
+  links:
+    doi: https://doi.org/10.1145/3140587.3062379
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/pldi17/pldi17.pdf
+  bibtex: |
+    @inproceedings{zhang2017spe,
+      title={Skeletal Program Enumeration for Rigorous Compiler Testing},
+      author={Zhang, Qirun and Sun, Chengnian and Su, Zhendong},
+      booktitle={Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+      year={2017},
+      doi={10.1145/3140587.3062379}
+    }
+
+- id: sun2016hermes
+  title: "Finding Compiler Bugs via Live Code Mutation"
+  authors:
+    - name: Chengnian Sun
+      member: true
+    - name: Vu Le
+    - name: Zhendong Su
+  year: 2016
+  kind: peer-reviewed
+  track: testing
+  subtrack: fuzzing-mutation
+  venueShort: "OOPSLA '16"
+  venueFull: "OOPSLA 2016"
+  links:
+    doi: https://doi.org/10.1145/3022671.2984038
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/oopsla16/oopsla16.pdf
+  bibtex: |
+    @inproceedings{sun2016hermes,
+      title={Finding Compiler Bugs via Live Code Mutation},
+      author={Sun, Chengnian and Le, Vu and Su, Zhendong},
+      booktitle={Proceedings of the ACM SIGPLAN International Conference on Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA)},
+      year={2016},
+      doi={10.1145/3022671.2984038}
+    }
+
+- id: sun2016understanding
+  title: "Toward Understanding Compiler Bugs in GCC and LLVM"
+  authors:
+    - name: Chengnian Sun
+      member: true
+    - name: Vu Le
+    - name: Qirun Zhang
+    - name: Zhendong Su
+  year: 2016
+  kind: peer-reviewed
+  track: testing
+  subtrack: bugs-analysis
+  venueShort: "ISSTA '16"
+  venueFull: "ISSTA 2016"
+  links:
+    doi: https://doi.org/10.1145/2931037.2931074
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/issta16/issta16.pdf
+  bibtex: |
+    @inproceedings{sun2016understanding,
+      title={Toward Understanding Compiler Bugs in GCC and LLVM},
+      author={Sun, Chengnian and Le, Vu and Zhang, Qirun and Su, Zhendong},
+      booktitle={Proceedings of the 25th International Symposium on Software Testing and Analysis (ISSTA)},
+      year={2016},
+      doi={10.1145/2931037.2931074}
+    }
+
+- id: chen2016jvm
+  title: "Coverage-Directed Differential Testing of JVM Implementations"
+  authors:
+    - name: Yuting Chen
+    - name: Ting Su
+    - name: Chengnian Sun
+      member: true
+    - name: Zhendong Su
+    - name: Jianjun Zhao
+  year: 2016
+  kind: peer-reviewed
+  track: testing
+  subtrack: fuzzing-mutation
+  venueShort: "PLDI '16"
+  venueFull: "PLDI 2016"
+  links:
+    doi: https://doi.org/10.1145/2908080.2908095
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/pldi16/pldi16.pdf
+  bibtex: |
+    @inproceedings{chen2016jvm,
+      title={Coverage-Directed Differential Testing of JVM Implementations},
+      author={Chen, Yuting and Su, Ting and Sun, Chengnian and Su, Zhendong and Zhao, Jianjun},
+      booktitle={Proceedings of the 37th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+      year={2016},
+      doi={10.1145/2908080.2908095}
+    }
+
+- id: sun2016warnings
+  title: "Finding and Analyzing Compiler Warning Defects"
+  authors:
+    - name: Chengnian Sun
+      member: true
+    - name: Vu Le
+    - name: Zhendong Su
+  year: 2016
+  kind: peer-reviewed
+  track: testing
+  subtrack: bugs-analysis
+  venueShort: "ICSE '16"
+  venueFull: "ICSE 2016"
+  links:
+    doi: https://doi.org/10.1145/2884781.2884879
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/icse16/icse16.pdf
+  bibtex: |
+    @inproceedings{sun2016warnings,
+      title={Finding and Analyzing Compiler Warning Defects},
+      author={Sun, Chengnian and Le, Vu and Su, Zhendong},
+      booktitle={Proceedings of the 38th International Conference on Software Engineering (ICSE)},
+      year={2016},
+      doi={10.1145/2884781.2884879}
+    }
+
+- id: le2015athena
+  title: "Finding Deep Compiler Bugs via Guided Stochastic Program Mutation"
+  authors:
+    - name: Vu Le
+    - name: Chengnian Sun
+      member: true
+    - name: Zhendong Su
+  year: 2015
+  kind: peer-reviewed
+  track: testing
+  subtrack: fuzzing-mutation
+  venueShort: "OOPSLA '15"
+  venueFull: "OOPSLA 2015"
+  award: "OOPSLA 2025 Most Influential Paper Award"
+  links:
+    doi: https://doi.org/10.1145/2858965.2814319
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/oopsla15/oopsla15.pdf
+  bibtex: |
+    @inproceedings{le2015athena,
+      title={Finding Deep Compiler Bugs via Guided Stochastic Program Mutation},
+      author={Le, Vu and Sun, Chengnian and Su, Zhendong},
+      booktitle={Proceedings of the ACM SIGPLAN International Conference on Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA)},
+      year={2015},
+      doi={10.1145/2858965.2814319}
+    }
+
+- id: le2015lto
+  title: "Randomized Stress-Testing of Link-Time Optimizers"
+  authors:
+    - name: Vu Le
+    - name: Chengnian Sun
+      member: true
+    - name: Zhendong Su
+  year: 2015
+  kind: peer-reviewed
+  track: testing
+  subtrack: fuzzing-mutation
+  venueShort: "ISSTA '15"
+  venueFull: "ISSTA 2015"
+  links:
+    doi: https://doi.org/10.1145/2771783.2771785
+    pdf: https://cs.uwaterloo.ca/~cnsun/public/publication/issta15/issta15.pdf
+  bibtex: |
+    @inproceedings{le2015lto,
+      title={Randomized Stress-Testing of Link-Time Optimizers},
+      author={Le, Vu and Sun, Chengnian and Su, Zhendong},
+      booktitle={Proceedings of the International Symposium on Software Testing and Analysis (ISSTA)},
+      year={2015},
+      doi={10.1145/2771783.2771785}
+    }

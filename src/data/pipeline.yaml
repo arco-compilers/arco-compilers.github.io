@@ -1,0 +1,61 @@
+stages:
+  - id: discover
+    label: Discover
+    tagline: Find rewrites LLVM -O3 misses.
+    summary: >
+      LLMs propose stronger LLVM IR rewrites, and Alive2 rejects anything
+      unsound so only verified wins survive.
+    paperId: xu2026lpo
+    toolId: lpo-artifact
+
+  - id: generalize
+    label: Generalize
+    tagline: Lift concrete wins into general rules.
+    summary: >
+      Turn one-off IR examples into parameterized peephole rules with minimal,
+      sound preconditions.
+    paperId: liao2026generalize
+
+  - id: applicability
+    label: Measure
+    tagline: Count pattern hits across real IR.
+    summary: >
+      Write preconditions in MetaphIR and search large LLVM IR corpora to see
+      how often a rule fires before writing C++ pass code.
+    paperId: xu2026metaphir
+    toolId: metaphir
+
+  - id: implement
+    label: Implement
+    tagline: Synthesize pass code with coding agents.
+    summary: >
+      Evaluate LLM coding agents on implementing missed peephole optimizations
+      directly inside production LLVM C++ passes.
+    paperId: xu2026peepholebench
+
+  - id: observe
+    label: Observe
+    tagline: Inspect what InstCombine does and why.
+    summary: >
+      Trace InstCombine values, RAUW replacements with DWARF stacks,
+      PatternMatch trees, and MC/DC branch conditions right in the browser.
+    toolId: llvm-observatory
+
+  - id: verify
+    label: Verify
+    tagline: Certify rewrites in Lean's kernel.
+    summary: >
+      Automate LLVM translation validation with LLMs and Lean, and build a
+      zero-dependency Lean 4 formalization of LLVM IR for kernel-checked
+      refinement proofs.
+    paperId: liao2026trivet
+    toolId: lean-nano-llvm
+
+  - id: test-reduce
+    label: Test & Reduce
+    tagline: Catch, deduplicate, and minimize bug-triggering programs.
+    summary: >
+      Fuzz compilers, deduplicate reports by bisection, and minimize failing
+      programs with syntax-guided and semantic-aware agentic reduction.
+    paperId: zhou2026agenticreduction
+    toolId: perses

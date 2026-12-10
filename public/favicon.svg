@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 66 222 212" fill="none">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .ink-stroke { stroke: #ffffff; }
+      .ink-fill { fill: #ffffff; }
+    }
+  </style>
+
+  <!-- Cyan A legs, inner chevron, and trimmed node connector (zero mask needed) -->
+  <path
+    d="M 181.1 174.8 L 229 88 L 273 168"
+    stroke="#06ccf5"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M 171 193.2 L 136 257 L 174 257 L 188.3 228.4"
+    stroke="#06ccf5"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M 208 183 L 229 145 L 248 179"
+    stroke="#06ccf5"
+    stroke-width="8.8"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <line
+    x1="180.6" y1="193.4"
+    x2="188.4" y2="209.6"
+    stroke="#06ccf5"
+    stroke-width="7.8"
+  />
+
+  <!-- Two hollow cyan rings -->
+  <circle cx="176" cy="184" r="10.5" stroke="#06ccf5" stroke-width="6.8" fill="none" />
+  <circle cx="193" cy="219" r="10.5" stroke="#06ccf5" stroke-width="6.8" fill="none" />
+
+  <!-- Right leg + upward diagonal arrow (explicit ink attributes + dark mode override) -->
+  <path
+    class="ink-stroke"
+    d="M 290 198 L 323 257 L 285 257 L 272 233"
+    stroke="#1f2328"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <line
+    class="ink-stroke"
+    x1="262" y1="215"
+    x2="303" y2="144"
+    stroke="#1f2328"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+  />
+  <polygon class="ink-fill" points="313,127 291,142 313,155" fill="#1f2328" />
+
+  <!-- Orange feedback loop and solid node -->
+  <path
+    d="M 202 206 C 211 191, 229 188, 244 196"
+    stroke="#fd6a02"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+  />
+  <polygon points="255,202 243,185 236,204" fill="#fd6a02" />
+  <path
+    d="M 255 223 C 242 235, 223 236, 211 228"
+    stroke="#fd6a02"
+    stroke-width="9.2"
+    stroke-linecap="butt"
+  />
+  <circle cx="262" cy="215" r="12" fill="#fd6a02" />
+</svg>

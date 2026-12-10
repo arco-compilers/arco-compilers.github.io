@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTools } from '../lib/data';
+
+const tools = getTools();
+const browserApps = tools.filter((t) => t.category === 'interactive');
+const artifacts = tools.filter((t) => t.category !== 'interactive');
+---
+
+<BaseLayout
+  title="Tools"
+  description="Open-source browser apps, research artifacts, and program reducers from ARCO Lab."
+>
+  <section class="page-section">
+    <div class="container">
+      <h1>Tools</h1>
+      <p>
+        Open-source software built by ARCO Lab at
+        <a href="https://github.com/arco-compilers" target="_blank" rel="noopener noreferrer">github.com/arco-compilers</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>Browser Apps</h2>
+      <ul class="tool-list">
+        {browserApps.map((tool) => (
+          <li class="tool-entry" id={tool.id}>
+            <div class="tool-head">
+              <h3>
+                <a href={tool.demoUrl ?? tool.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {tool.name}
+                </a>
+                {tool.earlyPreview && <span class="preview-hint">(early preview)</span>}
+              </h3>
+              <span class="tool-links mono">
+                {tool.demoUrl && (
+                  <a href={tool.demoUrl} target="_blank" rel="noopener noreferrer">App ↗</a>
+                )}
+                <a href={tool.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                {tool.paperUrl && (
+                  <a href={tool.paperUrl} target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                )}
+              </span>
+            </div>
+            <p class="tool-desc">{tool.description}</p>
+            {tool.previewNote && (
+              <p class="tool-note">{tool.previewNote}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <h2>Artifacts &amp; Program Reduction</h2>
+      <ul class="tool-list">
+        {artifacts.map((tool) => (
+          <li class="tool-entry" id={tool.id}>
+            <div class="tool-head">
+              <h3>
+                <a href={tool.repoUrl} target="_blank" rel="noopener noreferrer">{tool.name}</a>
+              </h3>
+              <span class="tool-links mono">
+                <a href={tool.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                {tool.paperUrl && (
+                  <a href={tool.paperUrl} target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                )}
+              </span>
+            </div>
+            <p class="tool-desc">{tool.description}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="heritage">
+        Related tools from our group:
+        <a href="https://zenodo.org/records/8197652" target="_blank" rel="noopener noreferrer">Vulcan</a> and
+        <a href="https://zenodo.org/records/8267114" target="_blank" rel="noopener noreferrer">PPR</a> for program reduction;
+        <a href="http://web.cs.ucdavis.edu/~su/emi-project/" target="_blank" rel="noopener noreferrer">EMI</a>,
+        <a href="https://doi.org/10.5281/zenodo.7218057" target="_blank" rel="noopener noreferrer">Dfusor</a>, and
+        <a href="https://doi.org/10.5281/zenodo.7946826" target="_blank" rel="noopener noreferrer">Kitten</a> for compiler testing.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tool-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .tool-entry {
+    scroll-margin-top: 24px;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tool-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .tool-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+  }
+
+  .tool-head h3 a {
+    color: var(--fg);
+  }
+
+  .tool-head h3 a:hover {
+    color: var(--accent);
+  }
+
+  .preview-hint {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-left: 0.35rem;
+  }
+
+  .tool-links {
+    display: inline-flex;
+    gap: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .tool-desc {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .tool-note {
+    margin-top: 0.5rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--border);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .heritage {
+    margin-top: 1.75rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>
