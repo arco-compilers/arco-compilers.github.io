@@ -1,15 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="210 10 1185 1185" role="img" aria-label="ARCO Lab">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 66 222 212" fill="none" role="img" aria-label="ARCO Lab">
   <defs>
-    <linearGradient id="arco-arrow-grad" gradientUnits="userSpaceOnUse" x1="1021" y1="691" x2="1286" y2="486">
+    <linearGradient id="arco-arch-grad" gradientUnits="userSpaceOnUse" x1="185" y1="168" x2="255" y2="112">
+      <stop offset="0%" stop-color="#07b2cf" />
+      <stop offset="46%" stop-color="#07b2cf" />
+      <stop offset="68%" stop-color="#85c816" />
+      <stop offset="100%" stop-color="#85c816" />
+    </linearGradient>
+    <linearGradient id="arco-arrow-grad" gradientUnits="userSpaceOnUse" x1="262" y1="215" x2="306" y2="138">
       <stop offset="0%" stop-color="#f69e10" />
       <stop offset="100%" stop-color="#85c816" />
     </linearGradient>
   </defs>
-  <g id="icon" fill-rule="evenodd">
-    <path id="outer-arch-green" fill="#85c816" d="M1061,555L932,302L886,212C876,194 868,174 856,158C837,132 800,126 771,137C761,141 752,148 744,156L735,169L734,170C734,170 734,166 734,164L729,170L729,169C729,164 732,159 730,154C727,137 707,117 688,122C682,123 676,126 671,131L667,135L665,135L668,126L664,130C662,129 664,126 666,123C670,117 675,111 679,105C691,90 707,78 723,69C771,41 835,42 882,72C920,96 933,123 953,161L980,214L1070,391L1104,456L1118,484L1118,486C1110,500 1099,512 1089,524L1063,554L1061,555Z" />
-    <path id="outer-nodes-cyan" fill="#07b2cf" d="M318,802C307,784 299,770 297,749C291,702 322,654 367,641C379,637 390,637 402,636L433,578L484,479L483,477L474,462C467,450 463,436 462,422C457,377 487,332 529,318C542,313 555,312 569,312L661,133C677,110 710,113 726,133C735,144 737,160 733,172L719,201L643,350C654,365 661,381 664,399C667,413 665,428 661,442C648,489 605,516 558,516L557,517L548,534L529,572L477,673C488,691 496,705 499,727C505,771 476,818 434,833C420,838 407,840 393,840L391,841L378,865L361,899C350,921 334,944 336,969C339,1020 394,1054 439,1026C456,1016 464,1003 473,985L487,957L551,829L552,829L556,842C558,850 562,857 565,864C575,882 588,897 602,911L562,993C543,1030 529,1064 494,1089C427,1137 332,1124 283,1058C267,1035 258,1010 254,983C247,935 270,896 291,855L318,802ZM570,464C579,462 587,460 594,454C636,424 609,358 556,364C546,365 536,370 528,377C501,403 512,449 547,462C554,464 562,465 570,464ZM406,788C458,778 464,707 415,690C407,687 398,686 389,688C338,698 332,768 381,786C389,789 398,790 406,788Z" />
-    <path id="bottom-right-green" fill="#85c816" d="M984,885L984,884L998,880C1007,878 1015,874 1023,869C1031,864 1038,859 1044,854L1054,844L1056,844L1115,964C1125,983 1133,1007 1151,1020C1197,1055 1264,1025 1263,966C1263,948 1255,933 1247,917L1228,880L1168,763L1138,703L1176,662L1196,639L1198,639L1302,843C1325,890 1349,925 1345,980C1337,1095 1202,1157 1108,1091C1072,1067 1060,1038 1041,1001L984,885Z" />
-    <path id="inner-leg-green" fill="#85c816" d="M869,649L816,541L799,507C796,506 796,508 794,508L764,448C760,441 753,429 755,422L758,413C760,404 760,399 766,391C781,370 811,369 829,386C837,393 841,404 845,413L870,465L946,618L945,619L933,620C923,622 913,625 903,630C894,633 887,638 879,643L871,649L869,649Z" />
-    <path id="inner-loop-arrow" fill="url(#arco-arrow-grad)" d="M759,404C758,411 758,420 760,427L768,445C771,450 773,456 776,461L799,508C796,516 791,524 787,532L767,574L676,757C672,766 669,775 668,784C659,834 713,831 745,823C761,819 776,814 790,808C815,798 837,786 860,772L860,771L859,759C858,748 860,736 863,725C874,685 912,656 955,656C966,655 977,657 988,661L1001,666L1003,666C1086,593 1155,506 1215,413L1215,411L1189,396L1152,373L1152,371L1182,356L1234,330L1314,290L1355,270L1356,270L1351,414L1349,464C1348,476 1348,488 1347,499L1306,471C1299,466 1292,461 1285,457C1242,521 1198,583 1146,640C1128,660 1110,679 1091,697L1072,715C1065,722 1058,728 1052,734C1066,817 985,875 910,839C896,845 884,854 870,861C844,876 815,888 786,897C721,919 641,919 601,853C594,842 590,830 587,818C584,803 583,787 586,772C590,745 600,723 612,699L644,635L759,404Z" />
-  </g>
+
+  <!-- Outer A arch smoothly transitioning from cyan (left) into lime green (apex + right) -->
+  <path
+    d="M 181.1 174.8 L 229 88 L 273 168"
+    stroke="url(#arco-arch-grad)"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+
+  <!-- Cyan lower-left leg, foot, and trimmed node connector -->
+  <path
+    d="M 171 193.2 L 136 257 L 174 257 L 188.3 228.4"
+    stroke="#07b2cf"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <line
+    x1="180.6" y1="193.4"
+    x2="188.4" y2="209.6"
+    stroke="#07b2cf"
+    stroke-width="7.8"
+  />
+
+  <!-- Two hollow cyan rings -->
+  <circle cx="176" cy="184" r="10.5" stroke="#07b2cf" stroke-width="6.8" fill="none" />
+  <circle cx="193" cy="219" r="10.5" stroke="#07b2cf" stroke-width="6.8" fill="none" />
+
+  <!-- Green inner chevron -->
+  <path
+    d="M 208 183 L 229 145 L 248 179"
+    stroke="#85c816"
+    stroke-width="8.8"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+
+  <!-- Green lower-right leg and foot -->
+  <path
+    d="M 290 198 L 323 257 L 285 257 L 272 233"
+    stroke="#85c816"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+
+  <!-- Seamless orange-to-green diagonal upward arrow -->
+  <line
+    x1="262" y1="215"
+    x2="303" y2="144"
+    stroke="url(#arco-arrow-grad)"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+  />
+  <polygon points="313,127 291,142 313,155" fill="url(#arco-arrow-grad)" />
+
+  <!-- Warm orange feedback loop and solid node -->
+  <path
+    d="M 202 206 C 211 191, 229 188, 244 196"
+    stroke="#f69e10"
+    stroke-width="9.5"
+    stroke-linecap="butt"
+  />
+  <polygon points="255,202 243,185 236,204" fill="#f69e10" />
+  <path
+    d="M 255 223 C 242 235, 223 236, 211 228"
+    stroke="#f69e10"
+    stroke-width="9.2"
+    stroke-linecap="butt"
+  />
+  <circle cx="262" cy="215" r="12" fill="#f69e10" />
 </svg>
