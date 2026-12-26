@@ -45,9 +45,23 @@ const taxonomy: {
   },
 ];
 
+const activeTaxonomy = taxonomy
+  .map((cat) => ({
+    ...cat,
+    count: publications.filter((p) => p.track === cat.id).length,
+    children: cat.children
+      .map((sub) => ({
+        ...sub,
+        count: publications.filter((p) => p.subtrack === sub.id).length,
+      }))
+      .filter((sub) => sub.count > 0),
+  }))
+  .filter((cat) => cat.count > 0);
+
 const years = publications.map((p) => p.year);
 const minYear = Math.min(...years);
 const maxYear = Math.max(...years);
+const hasYearRange = maxYear > minYear;
 ---
 
 <BaseLayout
@@ -62,30 +76,37 @@ const maxYear = Math.max(...years);
         <div class="filter-row">
           <span class="filter-label">Topic</span>
           <div class="filter-chips" role="group" aria-label="Filter by topic (multi-select)">
-            {taxonomy.map((cat) => {
-              const count = publications.filter((p) => p.track === cat.id).length;
-              return (
-                <button
-                  type="button"
-                  class="toggle-chip"
-                  data-track-btn={cat.id}
-                  aria-pressed="false"
-                >
-                  {cat.label} <span class="chip-n">{count}</span>
+            {activeTaxonomy.map((cat) => (
+              <button
+                type="button"
+                class="toggle-chip"
+                data-track-btn={cat.id}
+                aria-pressed="false"
+              >
+                {cat.label} <span class="chip-n">{cat.count}</span>
+              </button>
+            ))}
+            {!hasYearRange && (
+              <>
+                <span class="filter-status mono" data-filter-status>
+                  {publications.length} of {publications.length}
+                </span>
+                <button type="button" class="reset-link" data-filter-reset hidden>
+                  Reset
                 </button>
-              );
-            })}
+              </>
+            )}
           </div>
         </div>
 
         <div class="subfilter-wrap" data-subfilter-wrap hidden>
-          {taxonomy.map((cat) => (
-            <div class="filter-row subfilter-row" data-subfilter-group={cat.id} hidden>
-              <span class="filter-label sub-label">{cat.label.split(' ')[0]}</span>
-              <div class="filter-chips" role="group" aria-label={`${cat.label} subtopics`}>
-                {cat.children.map((sub) => {
-                  const count = publications.filter((p) => p.subtrack === sub.id).length;
-                  return (
+          {activeTaxonomy
+            .filter((cat) => cat.children.length > 1)
+            .map((cat) => (
+              <div class="filter-row subfilter-row" data-subfilter-group={cat.id} hidden>
+                <span class="filter-label sub-label">{cat.label.split(' ')[0]}</span>
+                <div class="filter-chips" role="group" aria-label={`${cat.label} subtopics`}>
+                  {cat.children.map((sub) => (
                     <button
                       type="button"
                       class="toggle-chip toggle-chip-sub"
@@ -93,52 +114,53 @@ const maxYear = Math.max(...years);
                       data-parent-track={cat.id}
                       aria-pressed="false"
                     >
-                      {sub.label} <span class="chip-n">{count}</span>
+                      {sub.label} <span class="chip-n">{sub.count}</span>
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
 
-        <div class="filter-row year-row">
-          <span class="filter-label">Years</span>
-          <div class="year-controls">
-            <div class="range-slider" data-min={minYear} data-max={maxYear}>
-              <div class="range-track"></div>
-              <div class="range-fill" id="year-range-fill"></div>
-              <input
-                type="range"
-                id="year-from"
-                min={minYear}
-                max={maxYear}
-                step="1"
-                value={minYear}
-                aria-label="Start year"
-                class="range-input range-from"
-              />
-              <input
-                type="range"
-                id="year-to"
-                min={minYear}
-                max={maxYear}
-                step="1"
-                value={maxYear}
-                aria-label="End year"
-                class="range-input range-to"
-              />
-            </div>
+        {hasYearRange && (
+          <div class="filter-row year-row">
+            <span class="filter-label">Years</span>
+            <div class="year-controls">
+              <div class="range-slider" data-min={minYear} data-max={maxYear}>
+                <div class="range-track"></div>
+                <div class="range-fill" id="year-range-fill"></div>
+                <input
+                  type="range"
+                  id="year-from"
+                  min={minYear}
+                  max={maxYear}
+                  step="1"
+                  value={minYear}
+                  aria-label="Start year"
+                  class="range-input range-from"
+                />
+                <input
+                  type="range"
+                  id="year-to"
+                  min={minYear}
+                  max={maxYear}
+                  step="1"
+                  value={maxYear}
+                  aria-label="End year"
+                  class="range-input range-to"
+                />
+              </div>
 
-            <span class="year-readout mono" id="year-readout">{minYear} – {maxYear}</span>
-            <span class="filter-status mono" data-filter-status>
-              {publications.length} of {publications.length}
-            </span>
-            <button type="button" class="reset-link" data-filter-reset hidden>
-              Reset
-            </button>
+              <span class="year-readout mono" id="year-readout">{minYear} – {maxYear}</span>
+              <span class="filter-status mono" data-filter-status>
+                {publications.length} of {publications.length}
+              </span>
+              <button type="button" class="reset-link" data-filter-reset hidden>
+                Reset
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   </section>
@@ -223,7 +245,8 @@ const maxYear = Math.max(...years);
     });
 
     if (subWrap) {
-      subWrap.hidden = activeTracks.size === 0;
+      const anyVisibleSubGroup = subGroups.some((grp) => activeTracks.has(grp.dataset.subfilterGroup ?? ''));
+      subWrap.hidden = !anyVisibleSubGroup;
     }
 
     subGroups.forEach((grp) => {
@@ -380,8 +403,9 @@ const maxYear = Math.max(...years);
 
   .filter-chips {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.38rem;
+    gap: 0.38rem 0.45rem;
   }
 
   .toggle-chip {
