@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ARCO Lab — Agentic Rigorous Compiler Optimizations @ University of Waterloo",
+  "description": "The Arco Compiler Project — Agentic Rigorous Compiler Optimizations",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",

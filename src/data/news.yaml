@@ -1,6 +1,6 @@
 - date: "2026-12"
   displayDate: "Dec 2026"
-  text: "Launched the ARCO Lab site with live tools: LLVM Observatory, MetaphIR, and lean-nano-llvm."
+  text: "Launched The Arco Compiler Project site with live tools: LLVM Observatory, MetaphIR, and lean-nano-llvm."
   href: /tools/
 
 - date: "2026-06"

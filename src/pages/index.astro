@@ -25,12 +25,13 @@ const recentPapers = [
   <section class="page-section intro">
     <div class="container">
       <p class="lead">
-        <strong>ARCO Lab</strong> (<em>Agentic Rigorous Compiler Optimizations</em>) at the
-        <a href="https://cs.uwaterloo.ca" target="_blank" rel="noopener noreferrer">Cheriton School of Computer Science, University of Waterloo</a>
-        pairs LLM agents with formal verification, compiler testing, and program reduction.
-        Led by <a href="https://cs.uwaterloo.ca/~cnsun/public/index.html" target="_blank" rel="noopener noreferrer">Prof. Chengnian Sun</a>,
-        we build open-source tools and research (<a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">GitHub</a>)
-        for faster, more reliable compilers.
+        <strong>The Arco Compiler Project</strong> (<strong>ARCO</strong> — <em>Agentic Rigorous Compiler Optimizations</em>)
+        is an open-source compiler project that pairs LLM agents with formal verification, compiler testing,
+        and program reduction to build faster, more reliable compilers.
+        Initiated by the <a href={siteConfig.pluverseUrl} target="_blank" rel="noopener noreferrer">Pluverse</a> group
+        at the <a href="https://cs.uwaterloo.ca" target="_blank" rel="noopener noreferrer">University of Waterloo</a>,
+        Arco develops open-source tools and research (<a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">GitHub</a>)
+        in the open.
       </p>
     </div>
   </section>
@@ -82,7 +83,7 @@ const recentPapers = [
                     {stage.summary}
                     {stage.id === 'test-reduce' && (
                       <>
-                        {' '}Builds on our group's work in compiler testing
+                        {' '}Builds on foundational work in compiler testing
                         (<a href="http://web.cs.ucdavis.edu/~su/emi-project/" target="_blank" rel="noopener noreferrer">EMI</a>,
                         {' '}<a href="https://doi.org/10.5281/zenodo.7218057" target="_blank" rel="noopener noreferrer">Dfusor</a>,
                         {' '}<a href="https://doi.org/10.5281/zenodo.7946826" target="_blank" rel="noopener noreferrer">Kitten</a>)

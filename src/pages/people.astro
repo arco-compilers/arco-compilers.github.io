@@ -9,20 +9,20 @@ const students = people.filter((p) => p.group === 'member');
 
 <BaseLayout
   title="People"
-  description="Members of ARCO Lab at the Cheriton School of Computer Science, University of Waterloo."
+  description="Maintainers and contributors of The Arco Compiler Project."
 >
   <section class="page-section">
     <div class="container">
       <h1>People</h1>
       <p>
-        Members of ARCO Lab at the Cheriton School of Computer Science, University of Waterloo.
+        Maintainers and contributors to The Arco Compiler Project.
       </p>
     </div>
   </section>
 
   <section class="page-section">
     <div class="container">
-      <h2>Faculty</h2>
+      <h2>Project Lead</h2>
       <ul class="roster">
         {faculty.map((p) => (
           <li class="roster-item" id={p.id}>
@@ -35,7 +35,7 @@ const students = people.filter((p) => p.group === 'member');
                   </a>
                 </strong>
                 <span class="muted">
-                  · {p.role}{p.since ? ` (${p.since})` : ''}
+                  · {p.role}{p.title ? ` · ${p.title}` : ''}
                 </span>
               </div>
               <div class="roster-links mono">
@@ -52,7 +52,7 @@ const students = people.filter((p) => p.group === 'member');
 
   <section class="page-section">
     <div class="container">
-      <h2>Students</h2>
+      <h2>Contributors</h2>
       <ul class="roster">
         {students.map((p) => (
           <li class="roster-item" id={p.id}>
@@ -65,7 +65,7 @@ const students = people.filter((p) => p.group === 'member');
                   </a>
                 </strong>
                 <span class="muted">
-                  · {p.role}{p.since ? ` (${p.since})` : ''}
+                  · {p.role}{p.title ? ` · ${p.title}` : ''}
                 </span>
               </div>
               <div class="roster-links mono">
@@ -78,7 +78,7 @@ const students = people.filter((p) => p.group === 'member');
       </ul>
 
       <p class="join-line">
-        Want to join the lab? See <a href="/join/">Join Us</a>.
+        Interested in contributing? See <a href="/get-involved/">Get Involved</a>.
       </p>
     </div>
   </section>

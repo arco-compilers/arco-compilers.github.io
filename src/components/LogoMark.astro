@@ -3,99 +3,38 @@ interface Props {
   size?: number;
   alt?: string;
 }
-const { size = 34, alt = '' } = Astro.props;
-const uid = Math.random().toString(36).slice(2, 8);
-const archGradId = `arco-arch-${uid}`;
-const arrowGradId = `arco-arrow-${uid}`;
+const { size = 36, alt = '' } = Astro.props;
 ---
 
 <svg
   width={size}
   height={size}
-  viewBox="118 66 222 212"
+  viewBox="0 0 1024 1024"
   fill="none"
   role={alt ? 'img' : undefined}
   aria-label={alt || undefined}
   aria-hidden={alt ? undefined : 'true'}
   class="arco-logo"
 >
-  <defs>
-    <linearGradient id={archGradId} gradientUnits="userSpaceOnUse" x1="185" y1="168" x2="255" y2="112">
-      <stop offset="0%" stop-color="#07b2cf" />
-      <stop offset="46%" stop-color="#07b2cf" />
-      <stop offset="68%" stop-color="#85c816" />
-      <stop offset="100%" stop-color="#85c816" />
-    </linearGradient>
-    <linearGradient id={arrowGradId} gradientUnits="userSpaceOnUse" x1="262" y1="215" x2="306" y2="138">
-      <stop offset="0%" stop-color="#f69e10" />
-      <stop offset="100%" stop-color="#85c816" />
-    </linearGradient>
-  </defs>
-
-  <path
-    d="M 181.1 174.8 L 229 88 L 273 168"
-    stroke={`url(#${archGradId})`}
-    stroke-width="9.5"
-    stroke-linecap="butt"
-    stroke-linejoin="miter"
-  />
-
-  <path
-    d="M 171 193.2 L 136 257 L 174 257 L 188.3 228.4"
-    stroke="#07b2cf"
-    stroke-width="9.5"
-    stroke-linecap="butt"
-    stroke-linejoin="miter"
-  />
-  <line
-    x1="180.6" y1="193.4"
-    x2="188.4" y2="209.6"
-    stroke="#07b2cf"
-    stroke-width="7.8"
-  />
-
-  <circle cx="176" cy="184" r="10.5" stroke="#07b2cf" stroke-width="6.8" fill="none" />
-  <circle cx="193" cy="219" r="10.5" stroke="#07b2cf" stroke-width="6.8" fill="none" />
-
-  <path
-    d="M 208 183 L 229 145 L 248 179"
-    stroke="#85c816"
-    stroke-width="8.8"
-    stroke-linecap="butt"
-    stroke-linejoin="miter"
-  />
-
-  <path
-    d="M 290 198 L 323 257 L 285 257 L 272 233"
-    stroke="#85c816"
-    stroke-width="9.5"
-    stroke-linecap="butt"
-    stroke-linejoin="miter"
-  />
-
-  <line
-    x1="262" y1="215"
-    x2="303" y2="144"
-    stroke={`url(#${arrowGradId})`}
-    stroke-width="9.5"
-    stroke-linecap="butt"
-  />
-  <polygon points="313,127 291,142 313,155" fill={`url(#${arrowGradId})`} />
-
-  <path
-    d="M 202 206 C 211 191, 229 188, 244 196"
-    stroke="#f69e10"
-    stroke-width="9.5"
-    stroke-linecap="butt"
-  />
-  <polygon points="255,202 243,185 236,204" fill="#f69e10" />
-  <path
-    d="M 255 223 C 242 235, 223 236, 211 228"
-    stroke="#f69e10"
-    stroke-width="9.2"
-    stroke-linecap="butt"
-  />
-  <circle cx="262" cy="215" r="12" fill="#f69e10" />
+  <g id="ir-input">
+    <path
+      fill="#06b6d4"
+      fill-rule="evenodd"
+      d="M 389.04 341.21 L 459.78 474.26 L 355.34 670.68 A 79.32 79.32 0 0 1 309.44 757.01 L 241.49 884.81 L 100.00 884.81 L 199.13 698.36 A 79.32 79.32 0 0 1 245.04 612.03 Z M 312.93 684.52 A 35.69 35.69 0 1 0 241.54 684.52 A 35.69 35.69 0 1 0 312.93 684.52 Z"
+    />
+  </g>
+  <g id="compiler-arch">
+    <path fill="#84cc16" d="M 404.76 311.64 L 496.45 139.19 L 681.39 487.01 L 610.64 620.06 L 496.45 405.30 L 475.50 444.70 Z" />
+    <path fill="#84cc16" d="M 777.96 668.64 L 892.90 884.81 L 751.41 884.81 L 707.21 801.69 Z" />
+    <path fill="#84cc16" d="M 674.45 588.75 L 800.13 352.38 L 738.40 337.53 L 895.44 266.06 L 924.00 436.21 L 877.17 393.34 L 751.49 629.71 Z" />
+  </g>
+  <g id="optimization-loop">
+    <path fill="#f59e0b" d="M 399.58 568.64 A 201.28 201.28 0 0 1 566.35 561.36 L 547.78 607.32 A 151.70 151.70 0 0 0 422.08 612.81 Z" />
+    <path fill="#f59e0b" d="M 563.86 535.76 L 614.06 607.37 L 528.21 624.01 Z" />
+    <path fill="#f59e0b" d="M 603.50 787.93 A 201.28 201.28 0 0 1 415.55 807.69 L 434.12 761.72 A 151.70 151.70 0 0 0 575.78 746.83 Z" />
+    <path fill="#f59e0b" d="M 418.04 833.29 L 367.84 761.67 L 453.70 745.03 Z" />
+    <circle cx="672.94" cy="684.52" r="59.49" fill="#f59e0b" />
+  </g>
 </svg>
 
 <style>

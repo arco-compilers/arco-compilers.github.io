@@ -7,11 +7,11 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="brand" aria-label="ARCO Lab home">
-      <LogoMark size={34} />
+    <a href="/" class="brand" aria-label="The Arco Compiler Project home">
+      <LogoMark size={38} />
       <span class="brand-text">
         <span class="brand-name">{siteConfig.name}</span>
-        <span class="brand-sub">University of Waterloo</span>
+        <span class="brand-sub">{siteConfig.projectTitle}</span>
       </span>
     </a>
 
@@ -99,9 +99,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
 
   .brand-name {
-    font-size: 1.12rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+    font-size: 1.14rem;
+    font-weight: 780;
+    letter-spacing: 0.04em;
     color: var(--fg);
   }
 

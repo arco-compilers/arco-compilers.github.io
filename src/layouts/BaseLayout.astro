@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description = siteConfig.description } = Astro.props;
-const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — ${siteConfig.fullName}`;
+const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — ${siteConfig.projectTitle}`;
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
 ---
 
@@ -28,7 +28,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:site_name" content={siteConfig.projectTitle} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />

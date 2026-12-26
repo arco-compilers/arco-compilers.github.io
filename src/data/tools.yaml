@@ -60,9 +60,9 @@
   stage: test-reduce
   tagline: Language-agnostic, syntax-guided program reduction for compiler bugs.
   description: >
-    Foundational program reducer from our group at UWaterloo.
+    Foundational program reducer from the Pluverse group at UWaterloo.
     Minimizes large failing inputs into syntactically valid reproducers,
-    alongside Vulcan, PPR, and our agentic reduction work.
+    alongside Vulcan, PPR, and agentic reduction work.
   repoUrl: https://github.com/uw-pluverse/perses
   paperUrl: https://doi.org/10.1145/3180155.3180236
   featured: false
